@@ -17,11 +17,11 @@ SQLite 스키마는 `games` / `tasks` / `completions` 3개 테이블로 구성�
 - `game_ref` (`games.name` 참조)
 - `task_name`
 - `period_type` (`daily` / `weekly` / `monthly` / `once`)
-- `reset_rule` — periodic 타입 전용. daily는 시:분, weekly는 요일+시각, monthly는 일자+시각
+- `reset_rule` — periodic 타입 전용, TEXT. 형식(Phase 1 엔진 구현에서 확정): daily는 `HH:MM`(예: `09:00`), weekly는 `{MON|TUE|WED|THU|FRI|SAT|SUN} HH:MM`(예: `MON 09:00`), monthly는 `{일자} HH:MM`(예: `1 09:00`) — 그 달에 없는 일자(예: 31일인 2월)는 말일로 clamp한다
 - `notify_before_minutes` — 마감 몇 분 전에 알림을 보낼지
 - `enabled` — 잠시 중단(삭제 없이 비활성화)
 
-**일회성 일정(`period_type = once`)**: `reset_rule` 대신 특정 날짜·시각(`deadline_at`) 하나만 가짐. 완료 처리는 `completions` 로그 구조를 그대로 재사용(한 번 기록되면 끝, "다음 주기" 없음). 마감 경과 후 미완료 시 자동 숨김/삭제하지 않고 "지남(overdue)" 상태로 계속 표시 — 사용자가 직접 삭제.
+**일회성 일정(`period_type = once`)**: `reset_rule` 대신 특정 날짜·시각(`deadline_at`, `YYYY-MM-DDTHH:MM:SS` — 로컬 시간대 기준, 오프셋 없음) 하나만 가짐. 완료 처리는 `completions` 로그 구조를 그대로 재사용(한 번 기록되면 끝, "다음 주기" 없음 — `task_id` 기준으로 로그가 하나라도 있으면 완료). 마감 경과 후 미완료 시 자동 숨김/삭제하지 않고 "지남(overdue)" 상태로 계속 표시 — 사용자가 직접 삭제. 완료된 once 항목은 기본 목록에서는 제외되지만 삭제되지는 않는다.
 
 ### `completions` — 완료 이력 로그
 
