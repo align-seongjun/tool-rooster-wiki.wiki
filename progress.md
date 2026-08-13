@@ -9,9 +9,9 @@
 
 | 항목 | 값 |
 |------|-----|
-| **현재 Phase** | Phase 0 구현 완료, 사용자 확인 대기 |
+| **현재 Phase** | Phase 1 구현 완료, 사용자 확인 대기 |
 | **마지막 갱신** | 2026-08-13 |
-| **다음 작업** | Phase 1 — 데이터 모델 + 엔진 코어 |
+| **다음 작업** | Phase 2 — 로컬 HTTP API |
 
 ---
 
@@ -20,7 +20,7 @@
 | 인지 | 대응 | 확인 | Phase | 계획 | 비고 |
 |------|------|------|-------|------|------|
 | [x] 2026-08-13 | [x] `030f5ac`/`a173178` 2026-08-13 | [ ] | 0 — 프로젝트 셋업 | [계획](rooster-plan-phase-0) | 엔진 레포 + 위키 레포 각각 초기 커밋 |
-| [x] 2026-08-13 | [ ] | [ ] | 1 — 데이터 모델 + 엔진 코어 | [계획](rooster-plan-phase-1) | |
+| [x] 2026-08-13 | [x] `43c1cdc` 2026-08-13 | [ ] | 1 — 데이터 모델 + 엔진 코어 | [계획](rooster-plan-phase-1) | PR #22, 이슈 #1~#4 |
 | [x] 2026-08-13 | [ ] | [ ] | 2 — 로컬 HTTP API | [계획](rooster-plan-phase-2) | |
 | [x] 2026-08-13 | [ ] | [ ] | 3 — CLI 클라이언트 | [계획](rooster-plan-phase-3) | |
 | [x] 2026-08-13 | [ ] | [ ] | 4 — 스케줄링 + 알림 | [계획](rooster-plan-phase-4) | |
@@ -59,3 +59,4 @@
 | 2026-08-13 | 위키 requirements/architecture(+ADR)/guidelines/plan/glossary 전체 콘텐츠 작성 (tool-rooster-notes 원본 논의 기반) |
 | 2026-08-13 | GitHub 연동: `tool-rooster-engine`(private), `tool-rooster-wiki`(public) 레포 생성 및 최초 push, 양쪽에서 서로를 가리키는 링크 추가 |
 | 2026-08-13 | GitHub 이슈 워크플로우 셋업: `tool-rooster-engine`에 Phase 1~6 마일스톤/라벨/이슈 21개 미러링(Phase 0은 레포 생성 이전 완료 작업이라 제외), Projects 보드 생성(#3) + Status 4단계(Todo/In Progress/In Review/Done), 이슈 21개 보드에 소급 추가. Workflow 5종 target/on-off는 웹 UI 전용이라 사용자가 직접 설정 |
+| 2026-08-13 | Phase 1(데이터 모델 + 엔진 코어) PR #22 병합(`43c1cdc`): SQLite 연결/마이그레이션(`db.rs`), games CRUD(`games.rs`), tasks CRUD 반복+once(`tasks.rs`), completions 로그 기반 완료 판정(`completions.rs`) 구현, 이슈 #1~#4 자동 종료. `game rm`은 하위 숙제가 있으면 인터랙티브 확인 대신 `--cascade` 없이는 거부하는 방식으로 리뷰 중 변경(위키 FR-GAME-001 갱신). `reset_rule`/`deadline_at` 문자열 포맷을 구현에서 확정해 `rooster-arch-data-model`에 반영 |
