@@ -57,15 +57,21 @@
 
 ---
 
----
-
 ## rooster-tray (트레이 GUI 컴패니언)
 
 코드 저장소: `tool-rooster-tray` (예정 — 레포 생성 전, [ADR-007](007-tray-companion-stack) 참조)
 
 Rust + egui 기반, 트레이(메뉴바) 상주 + 온디맨드 창으로 엔진 상태를 확인/조작하는 경량 GUI. 극단적으로 낮은 유휴 메모리 사용량이 1차 목표라 웹뷰를 쓰지 않는다. 기존 웹 대시보드([gui-spike 아키텍처](rooster-arch-gui-spike))와는 대체 관계가 아니라 공존한다.
 
-레포 생성 및 Phase별 계획 수립 전이라 아직 세분화 문서(요구사항/아키텍처)는 없고, ADR-007에 초기 결정 사항이 기록돼 있다. 실제 착수 시 이 섹션에 읽기 순서/문서 목록을 채운다.
+레포 생성 전이라 통합 스냅샷/코딩 가이드라인은 아직 없다. 세분화 문서는 이미 작성돼 있다:
+
+| 인덱스 | 영역 수 | 프리픽스 |
+|--------|--------|---------|
+| [requirements/tray-requirements-index](tray-requirements-index) | 3개 | `tray-req-` |
+| [architecture/tray-architecture-index](tray-architecture-index) | 3개 | `tray-arch-` |
+| [plan/tray-plan-index](tray-plan-index) | 3개 Phase | `tray-plan-` |
+
+읽기 순서: [ADR-007](007-tray-companion-stack) → 요구사항 인덱스 → 아키텍처 인덱스 → 계획 인덱스. `rooster-`와 파일명이 겹치지 않도록 `tray-` 프리픽스로 구분한다(GitHub Wiki가 폴더 경로 없이 파일명만으로 페이지를 식별하기 때문).
 
 ---
 

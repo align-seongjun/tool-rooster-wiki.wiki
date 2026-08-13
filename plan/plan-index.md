@@ -18,4 +18,4 @@
 | 3 | CLI 클라이언트 | [rooster-plan-phase-3](rooster-plan-phase-3) |
 | 4 | 스케줄링 + 알림 | [rooster-plan-phase-4](rooster-plan-phase-4) |
 | 5 | 엔진 생명주기 (OS 서비스 등록) | [rooster-plan-phase-5](rooster-plan-phase-5) |
-| 6 | GUI 스파이크 | [rooster-plan-phase-6](rooster-plan-phase-6) |
+| 6 | GUI v1 (상태 대시보드) | [rooster-plan-phase-6](rooster-plan-phase-6) |

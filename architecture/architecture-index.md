@@ -7,4 +7,4 @@
 | 로컬 HTTP API | [rooster-arch-api](rooster-arch-api) |
 | DB 스키마 | [rooster-arch-data-model](rooster-arch-data-model) |
 | 엔진 생명주기 (자동시작/재시작/status) | [rooster-arch-lifecycle](rooster-arch-lifecycle) |
-| GUI 스파이크 | [rooster-arch-gui-spike](rooster-arch-gui-spike) |
+| GUI v1 (상태 대시보드) | [rooster-arch-gui-spike](rooster-arch-gui-spike) |
