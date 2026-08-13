@@ -2,7 +2,13 @@
 
 **[진행 상태](progress)**
 
-### 요구사항
+**[ADR 목록](adr-index)** (엔진/tray 공용)
+
+## rooster (엔진)
+
+<details>
+<summary>요구사항</summary>
+
 - [전체 개요](rooster-req-overview)
 - [게임/반복 숙제 등록 및 관리](rooster-req-game-task)
 - [기간 한정 일회성 이벤트](rooster-req-once-event)
@@ -12,20 +18,31 @@
 - [지원 플랫폼 범위](rooster-req-platform)
 - [배포 방식](rooster-req-distribution)
 
-### 아키텍처
-- [ADR 목록](adr-index)
+</details>
+
+<details>
+<summary>아키텍처</summary>
+
 - [전체 구조 (엔진/CLI/GUI 분리)](rooster-arch-overview)
 - [언어/저장소 스택 (Rust, SQLite)](rooster-arch-tech-stack)
 - [로컬 HTTP API](rooster-arch-api)
 - [DB 스키마](rooster-arch-data-model)
 - [엔진 생명주기 (자동시작/재시작/status)](rooster-arch-lifecycle)
-- [GUI 스파이크](rooster-arch-gui-spike)
+- [GUI v1 (상태 대시보드)](rooster-arch-gui-spike)
 
-### 가이드라인
+</details>
+
+<details>
+<summary>가이드라인</summary>
+
 - [Rust 코드 컨벤션](rooster-guide-rust-conventions)
 - [테스트 전략](rooster-guide-testing)
 
-### 개발 계획
+</details>
+
+<details>
+<summary>개발 계획</summary>
+
 - [Overview](rooster-plan-overview)
 - [Phase 0 — 프로젝트 셋업](rooster-plan-phase-0)
 - [Phase 1 — 데이터 모델 + 엔진 코어](rooster-plan-phase-1)
@@ -33,8 +50,47 @@
 - [Phase 3 — CLI 클라이언트](rooster-plan-phase-3)
 - [Phase 4 — 스케줄링 + 알림](rooster-plan-phase-4)
 - [Phase 5 — 엔진 생명주기 (OS 서비스 등록)](rooster-plan-phase-5)
-- [Phase 6 — GUI 스파이크](rooster-plan-phase-6)
+- [Phase 6 — GUI v1 (상태 대시보드)](rooster-plan-phase-6)
 
-### 기타
+</details>
+
+<details>
+<summary>기타</summary>
+
 - [용어 사전](rooster-glossary)
 - [QA 인덱스](qa-index)
+
+</details>
+
+---
+
+## rooster-tray (트레이 GUI 컴패니언)
+
+- [ADR-007 (기술 스택 결정)](007-tray-companion-stack)
+
+<details>
+<summary>요구사항</summary>
+
+- [상태 모니터링](tray-req-monitoring)
+- [인터랙션 (쓰기 기능)](tray-req-interaction)
+- [트레이 상주 / 자동 실행 / 플랫폼](tray-req-lifecycle)
+
+</details>
+
+<details>
+<summary>아키텍처</summary>
+
+- [전체 구조](tray-arch-overview)
+- [창 생명주기 (메모리 목표)](tray-arch-window-lifecycle)
+- [자동 실행 (자체 등록)](tray-arch-autostart)
+
+</details>
+
+<details>
+<summary>개발 계획</summary>
+
+- [Phase 1 — 트레이 상주 + 상태 모니터링](tray-plan-phase-1)
+- [Phase 2 — 인터랙션 (완료 처리 + 등록)](tray-plan-phase-2)
+- [Phase 3 — 자동 실행 자체 등록](tray-plan-phase-3)
+
+</details>
