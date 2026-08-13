@@ -24,8 +24,6 @@
 ### 가이드라인
 - [Rust 코드 컨벤션](rooster-guide-rust-conventions)
 - [테스트 전략](rooster-guide-testing)
-- [커밋 규칙](rooster-guide-commit)
-- [참고 자료](rooster-guide-references)
 
 ### 개발 계획
 - [Overview](rooster-plan-overview)
