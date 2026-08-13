@@ -1,8 +1,10 @@
 # 게임 숙제 관리 유틸리티 — 문서 허브
 
+이 위키는 Rooster 제품군(엔진 + GUI 컴패니언)의 문서를 함께 관리합니다. 각 하위 프로젝트는 독립된 git 레포·릴리즈 주기를 갖지만, 문서 인프라를 새로 만들 필요가 없다고 판단해 이 위키를 공유합니다([ADR-007](007-tray-companion-stack) 참조).
+
 ---
 
-## rooster
+## rooster (엔진 + CLI + 로컬 HTTP API)
 
 코드 저장소: [tool-rooster-engine](https://github.com/align-seongjun/tool-rooster-engine) (private)
 
@@ -52,6 +54,18 @@
 | [ADR 인덱스](adr-index) | 아키텍처 결정 기록 | 결정당 1파일 (불변) |
 | [용어 사전](rooster-glossary) | 도메인·기술 용어 정의 | 버전 관리 (개정 시 구버전 아카이빙) |
 | 환경 설정 가이드 | 빌드 도구, 실행 명령어 등 | Phase 0 완료 후 작성 |
+
+---
+
+---
+
+## rooster-tray (트레이 GUI 컴패니언)
+
+코드 저장소: `tool-rooster-tray` (예정 — 레포 생성 전, [ADR-007](007-tray-companion-stack) 참조)
+
+Rust + egui 기반, 트레이(메뉴바) 상주 + 온디맨드 창으로 엔진 상태를 확인/조작하는 경량 GUI. 극단적으로 낮은 유휴 메모리 사용량이 1차 목표라 웹뷰를 쓰지 않는다. 기존 웹 대시보드([gui-spike 아키텍처](rooster-arch-gui-spike))와는 대체 관계가 아니라 공존한다.
+
+레포 생성 및 Phase별 계획 수립 전이라 아직 세분화 문서(요구사항/아키텍처)는 없고, ADR-007에 초기 결정 사항이 기록돼 있다. 실제 착수 시 이 섹션에 읽기 순서/문서 목록을 채운다.
 
 ---
 
