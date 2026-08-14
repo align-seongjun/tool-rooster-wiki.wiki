@@ -10,9 +10,9 @@
 | 항목 | 값 |
 |------|-----|
 | **rooster(엔진)** | Phase 6 완료 — 계획된 6개 Phase 전부 완료 |
-| **rooster-panel** | Phase 2 완료 |
+| **rooster-panel** | Phase 3 완료 (Windows 실기 확인 대기) |
 | **마지막 갱신** | 2026-08-14 |
-| **다음 작업** | rooster-panel Phase 3 — 자동 실행 자체 등록 |
+| **다음 작업** | rooster-panel Windows 자동 실행 실기 확인 (사용자 예정), 이후 후속 Phase 검토 |
 
 ---
 
@@ -34,7 +34,7 @@
 |------|------|------|-------|------|------|
 | [x] 2026-08-14 | [x] `824d8bd` 2026-08-14 | [x] 2026-08-14 | 1 — 트레이 상주 + 상태 모니터링 (읽기 전용) | [계획](panel-plan-phase-1) | PR #12, 이슈 #1~#4 |
 | [x] 2026-08-14 | [x] `c5b7229` 2026-08-14 | [x] 2026-08-14 | 2 — 인터랙션 (완료 처리 + 게임/숙제 등록) | [계획](panel-plan-phase-2) | PR #13, 이슈 #5~#7 |
-| [x] 2026-08-14 | [ ] | [ ] | 3 — 자동 실행 자체 등록 | [계획](panel-plan-phase-3) | 이슈 #8~#11 (착수 전) |
+| [x] 2026-08-14 | [x] `bfc9660` 2026-08-14 | [ ] (Windows 실기 확인 대기) | 3 — 자동 실행 자체 등록 | [계획](panel-plan-phase-3) | PR #14, 이슈 #8~#11 |
 
 - **인지**: `[x] YYYY-MM-DD` — Phase 계획 수립 완료, 세부 작업 항목 정의
 - **대응**: `[x] {커밋해시} YYYY-MM-DD` — 구현 완료, 최종 커밋
@@ -78,3 +78,4 @@
 | 2026-08-14 | `tool-rooster-panel`(트레이 상주 GUI 패널, 엔진과 완전히 별도 프로젝트) 착수 — 배경/기술 스택은 ADR-007, 요구사항/아키텍처/계획은 `panel-*` 프리픽스로 이 위키에 함께 기록(carrier+wiki 인프라를 새로 안 만들고 기존 위키 공유). 이름은 "tray"(트레이에만 상주하는 느낌) → "companion"(향후 테마 선택형 버디가 나올 경우 그쪽에 더 어울려 충돌 위험) 검토 후 최종 "panel"로 확정 — 위키 파일/링크/FR-ID 전체 리네임(`e6b74bc`). GitHub 레포/마일스톤(Phase 1~3)/라벨/이슈 11개 생성, 기존 Projects 보드(#3)에 엔진과 함께 편입. 로컬 스캐폴드 중 Phase 1 이슈 #1(트레이 아이콘 최소 골격)의 실제 구현까지 겹쳐서 진행해버린 걸 사용자가 지적 — GitHub 연동(레포+이슈) 먼저 완료한 뒤 이슈 #1에 `refs #1`로 정식 커밋하는 것으로 바로잡음. eframe 렌더링 백엔드는 기본값 wgpu 대신 glow(OpenGL) 선택, winit 이벤트 루프를 앱이 직접 제어(`eframe::run_native` 대신) — macOS에서 네이티브 이벤트 루프 없이는 트레이 아이콘(NSStatusItem)이 안 뜨는 것을 스캐폴드 중 확인하고 알아낸 결정이라 위키에 소급 기록(`443f1f0`) |
 | 2026-08-14 | Phase 1(트레이 상주 + 상태 모니터링) PR #12 병합(`824d8bd`): 트레이 아이콘(winit `EventLoopProxy`로 클릭 이벤트를 루프에 전달 — 별도 채널이라 기본 `ControlFlow::Wait`에서는 놓칠 뻔했음), 엔진 API 클라이언트, 온디맨드 상태 창(`eframe::run_native` 대신 glutin+egui_glow 직접 통합, "닫기=파괴" 정책), 한글 폰트(OS 폰트를 창 생성 시점에 런타임 로드 — `AppleGothic.ttf`가 macOS 온디맨드 폰트 자산 시스템 때문에 사라지는 걸 실제로 겪고 상시 존재하는 `AppleSDGothicNeo.ttc`로 교체) 구현, 이슈 #1~#4. 메모리 실측: `ps` RSS는 닫아도 215MB 유지됐지만 macOS `leaks` 도구로 직접 확인한 결과 실제 누수는 0바이트(도달 가능한 힙 21.75MB) — 사용자가 Activity Monitor로 독립 확인한 값(~130MB)도 `leaks`의 Physical footprint(139.9M)와 일치, RSS만 할당자의 페이지 재사용 대기 때문에 높게 보였다는 게 세 도구로 교차 검증됨. **레포 기본 브랜치 사고**: `gh repo create` 직후 `main`이 아닌 feature 브랜치가 먼저 push돼서 그게 기본 브랜치로 잡혔고, 나중에 `main`으로 PR을 열어 병합했는데도(브랜치 이름은 main이어도 실제 기본 브랜치가 아니어서) `Closes #N`이 발동 안 해 이슈 #1~#4가 안 닫히는 사고 발생 → 기본 브랜치를 `main`으로 정정 후 수동으로 닫음, `~/agent-rules/guidelines/project-bootstrap-order.md`에 재발 방지 체크리스트 추가. **Projects 보드 Auto-add 제약 발견**: 보드가 engine 레포로만 Auto-add 설정돼 있었는데, 워크플로우당 레포 하나만 지정 가능하고 복제(레포 추가)는 GitHub 유료 플랜 전용이라 panel 레포는 필터에 못 넣음 — 여러 레포 걸친 작업 시엔 수동 `item-add`, 한 레포에 작업이 몰릴 땐 그 레포로 필터를 바꾸는 방식으로 운영하기로 함(`issue-tracking.md`에 기록), 이번엔 사용자가 필터를 panel로 전환 |
 | 2026-08-14 | Phase 2(인터랙션) PR #13 병합(`c5b7229`): 완료 처리(상태 창 숙제 목록에 "완료" 버튼, `POST /tasks/{id}/done`), 게임 등록 폼(텍스트 입력 + 버튼, `POST /games`, 201/409만 정상 처리), 숙제 등록 폼(게임 선택 드롭다운·주기(Daily/Weekly/Monthly/Once) 선택에 따른 조건부 입력 필드·알림 사전 통지 시간) 구현, 이슈 #5~#7. `build_schedule` 로직(요일/월중일자/시각 조합 → `reset_rule`/`deadline_at` 문자열 조립)은 CLI(`tool-rooster-engine`의 `main.rs`)와 동일한 포맷을 그대로 패널 쪽(`ui.rs`)에 재구현 — 두 클라이언트가 같은 엔진 API 계약을 따르므로 포맷을 어긋나게 두면 한쪽에서 등록한 숙제가 다른 쪽에서 깨져 보일 위험이 있어서. 새 게임은 숙제가 하나도 없으면 `/tasks` 응답에 안 잡혀 등록 폼 드롭다운에 못 보일 수 있어 `GET /games` 폴링을 별도로 추가(`fetch_games`). 쓰기 액션(완료/게임 등록/숙제 등록)은 UI 스레드를 막지 않도록 백그라운드 스레드에서 실행 후 `PollUpdated`로 창을 깨워 다음 정기 폴링(10초)을 기다리지 않고 바로 최신 상태 반영. 완료 처리(버튼 클릭 → 목록에서 사라짐)·게임 등록·숙제 등록(폼 제출 → UI 반영)까지 실제 운영 중인 엔진에 대고 전부 수동 확인 완료 |
+| 2026-08-14 | Phase 3(자동 실행 자체 등록) PR #14 병합(`bfc9660`): macOS는 앱이 직접 `~/Library/LaunchAgents` LaunchAgent plist를 쓰고 `launchctl load`/`unload` 호출(엔진의 launchd 등록과는 별개 메커니즘, 별도 라벨 `io.github.align-seongjun.rooster-panel`), Windows는 레지스트리 `HKCU\...\Run` 키 값 등록/삭제(시작 프로그램 폴더 바로가기 대신 선택 — `.lnk` 생성 없이 값 하나면 충분해서, `winreg` 크레이트를 windows 타겟 전용 의존성으로 추가), Ubuntu는 XDG 자동시작(`~/.config/autostart/*.desktop`, best-effort), 상태 창에 "설정" 섹션 + "로그인 시 자동 실행" 체크박스로 연결, 이슈 #8~#11. macOS는 실제 release 빌드로 체크박스 켜기/끄기 각각 → plist 생성+launchctl 등록, plist 삭제+언로드까지 왕복 확인. Windows는 `x86_64-pc-windows-gnu` 타겟 `cargo check` 통과만 확인(개발 환경이 macOS라 실기 확인 불가 — **사용자가 나중에 직접 Windows에서 확인 후 피드백 예정**). Ubuntu는 `x86_64-unknown-linux-gnu` 타겟 `cargo check` 자체가 `tray-icon`의 네이티브 GTK 의존성(gdk-sys/atk-sys) 때문에 크로스 컴파일 sysroot 없이는 원천적으로 불가능함을 확인 — Ubuntu가 애초에 best-effort로 분류된 실질적 이유가 이번에 명확해짐 |
