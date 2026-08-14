@@ -1,6 +1,6 @@
 # Phase 3 — 자동 실행 자체 등록
 
-**목표**: 로그인 시 자동 실행을 앱 자체가 등록/해제하도록 구현한다([tray-req-lifecycle](tray-req-lifecycle), [tray-arch-autostart](tray-arch-autostart) 참조).
+**목표**: 로그인 시 자동 실행을 앱 자체가 등록/해제하도록 구현한다([panel-req-lifecycle](panel-req-lifecycle), [panel-arch-autostart](panel-arch-autostart) 참조).
 
 ---
 

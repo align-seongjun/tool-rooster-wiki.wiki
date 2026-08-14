@@ -1,6 +1,6 @@
 # 게임 숙제 관리 유틸리티 — 문서 허브
 
-이 위키는 Rooster 제품군(엔진 + GUI 컴패니언)의 문서를 함께 관리합니다. 각 하위 프로젝트는 독립된 git 레포·릴리즈 주기를 갖지만, 문서 인프라를 새로 만들 필요가 없다고 판단해 이 위키를 공유합니다([ADR-007](007-tray-companion-stack) 참조).
+이 위키는 Rooster 제품군(엔진 + GUI 패널)의 문서를 함께 관리합니다. 각 하위 프로젝트는 독립된 git 레포·릴리즈 주기를 갖지만, 문서 인프라를 새로 만들 필요가 없다고 판단해 이 위키를 공유합니다([ADR-007](007-panel-companion-stack) 참조).
 
 ---
 
@@ -57,9 +57,9 @@
 
 ---
 
-## rooster-tray (트레이 GUI 컴패니언)
+## rooster-panel (트레이 상주 상태/조작 패널)
 
-코드 저장소: `tool-rooster-tray` (예정 — 레포 생성 전, [ADR-007](007-tray-companion-stack) 참조)
+코드 저장소: `tool-rooster-panel` (예정 — 레포 생성 전, [ADR-007](007-panel-companion-stack) 참조)
 
 Rust + egui 기반, 트레이(메뉴바) 상주 + 온디맨드 창으로 엔진 상태를 확인/조작하는 경량 GUI. 극단적으로 낮은 유휴 메모리 사용량이 1차 목표라 웹뷰를 쓰지 않는다. 기존 웹 대시보드([gui-spike 아키텍처](rooster-arch-gui-spike))와는 대체 관계가 아니라 공존한다.
 
@@ -67,11 +67,11 @@ Rust + egui 기반, 트레이(메뉴바) 상주 + 온디맨드 창으로 엔진 
 
 | 인덱스 | 영역 수 | 프리픽스 |
 |--------|--------|---------|
-| [requirements/tray-requirements-index](tray-requirements-index) | 3개 | `tray-req-` |
-| [architecture/tray-architecture-index](tray-architecture-index) | 3개 | `tray-arch-` |
-| [plan/tray-plan-index](tray-plan-index) | 3개 Phase | `tray-plan-` |
+| [requirements/panel-requirements-index](panel-requirements-index) | 3개 | `panel-req-` |
+| [architecture/panel-architecture-index](panel-architecture-index) | 3개 | `panel-arch-` |
+| [plan/panel-plan-index](panel-plan-index) | 3개 Phase | `panel-plan-` |
 
-읽기 순서: [ADR-007](007-tray-companion-stack) → 요구사항 인덱스 → 아키텍처 인덱스 → 계획 인덱스. `rooster-`와 파일명이 겹치지 않도록 `tray-` 프리픽스로 구분한다(GitHub Wiki가 폴더 경로 없이 파일명만으로 페이지를 식별하기 때문).
+읽기 순서: [ADR-007](007-panel-companion-stack) → 요구사항 인덱스 → 아키텍처 인덱스 → 계획 인덱스. `rooster-`와 파일명이 겹치지 않도록 `panel-` 프리픽스로 구분한다(GitHub Wiki가 폴더 경로 없이 파일명만으로 페이지를 식별하기 때문).
 
 ---
 

@@ -2,7 +2,7 @@
 
 **[진행 상태](progress)**
 
-**[ADR 목록](adr-index)** (엔진/tray 공용)
+**[ADR 목록](adr-index)** (엔진/panel 공용)
 
 ## rooster (엔진)
 
@@ -64,33 +64,33 @@
 
 ---
 
-## rooster-tray (트레이 GUI 컴패니언)
+## rooster-panel (트레이 상주 상태/조작 패널)
 
-- [ADR-007 (기술 스택 결정)](007-tray-companion-stack)
+- [ADR-007 (기술 스택 결정)](007-panel-companion-stack)
 
 <details>
 <summary>요구사항</summary>
 
-- [상태 모니터링](tray-req-monitoring)
-- [인터랙션 (쓰기 기능)](tray-req-interaction)
-- [트레이 상주 / 자동 실행 / 플랫폼](tray-req-lifecycle)
+- [상태 모니터링](panel-req-monitoring)
+- [인터랙션 (쓰기 기능)](panel-req-interaction)
+- [트레이 상주 / 자동 실행 / 플랫폼](panel-req-lifecycle)
 
 </details>
 
 <details>
 <summary>아키텍처</summary>
 
-- [전체 구조](tray-arch-overview)
-- [창 생명주기 (메모리 목표)](tray-arch-window-lifecycle)
-- [자동 실행 (자체 등록)](tray-arch-autostart)
+- [전체 구조](panel-arch-overview)
+- [창 생명주기 (메모리 목표)](panel-arch-window-lifecycle)
+- [자동 실행 (자체 등록)](panel-arch-autostart)
 
 </details>
 
 <details>
 <summary>개발 계획</summary>
 
-- [Phase 1 — 트레이 상주 + 상태 모니터링](tray-plan-phase-1)
-- [Phase 2 — 인터랙션 (완료 처리 + 등록)](tray-plan-phase-2)
-- [Phase 3 — 자동 실행 자체 등록](tray-plan-phase-3)
+- [Phase 1 — 트레이 상주 + 상태 모니터링](panel-plan-phase-1)
+- [Phase 2 — 인터랙션 (완료 처리 + 등록)](panel-plan-phase-2)
+- [Phase 3 — 자동 실행 자체 등록](panel-plan-phase-3)
 
 </details>
