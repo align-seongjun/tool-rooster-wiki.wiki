@@ -12,7 +12,7 @@
 | **rooster(엔진)** | Phase 6 완료 — 계획된 6개 Phase 전부 완료 |
 | **rooster-panel** | Phase 4 완료 — v0.1.0 릴리스 (Windows 자동 실행 실기 확인 대기) |
 | **마지막 갱신** | 2026-08-14 |
-| **다음 작업** | rooster-panel Windows 자동 실행 실기 확인 (사용자 예정, Phase 3/4 겸용), 이후 후속 Phase 검토 |
+| **다음 작업** | rooster-panel Windows 자동 실행 실기 확인 (사용자 예정, Phase 3/4 겸용). 후속 검토 대상: (1) 디스코드 버그 리포트 연동, (2) 패널 자체를 macOS 응용 프로그램(`.app`, Applications 폴더)으로 제대로 설치하는 것 — v0.1.0 macOS 실사 중 발견, 엔진만 `.app`으로 설치되고 패널은 압축 푼 자리에 그대로 남는 게 문제. (1)과 함께 처리하기로 함 |
 
 ---
 
