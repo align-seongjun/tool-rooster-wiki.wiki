@@ -7,5 +7,6 @@
 | 1 | 트레이 상주 + 상태 모니터링 (읽기 전용) | [panel-plan-phase-1](panel-plan-phase-1) |
 | 2 | 인터랙션 (완료 처리 + 게임/숙제 등록) | [panel-plan-phase-2](panel-plan-phase-2) |
 | 3 | 자동 실행 자체 등록 | [panel-plan-phase-3](panel-plan-phase-3) |
+| 4 | 배포 (엔진 번들 릴리스) | [panel-plan-phase-4](panel-plan-phase-4) |
 
 레포 생성/초기 스캐폴딩(Phase 0 성격)은 이슈로 미러링하지 않는다 — `tool-rooster-engine`과 동일한 관례(프로젝트 진입 파일 `CLAUDE.md`의 "Phase 0은 이슈로 미러링하지 않는다" 참조). Phase 1부터 이슈 기반 워크플로우를 적용한다.

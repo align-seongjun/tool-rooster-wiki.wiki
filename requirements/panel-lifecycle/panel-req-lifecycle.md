@@ -21,10 +21,17 @@
 - **설명**: Windows와 macOS를 주력으로 지원한다. Ubuntu는 데스크톱 환경별 트레이 아이콘 지원 편차 때문에 best-effort로만 지원한다 — 표준 절차로 구현하되 모든 데스크톱 환경에서의 동작을 보장하지 않는다.
 - **수용 기준**: Windows/macOS에서 트레이 아이콘과 창이 정상 동작. Ubuntu(GNOME 기본)에서는 최소한 빌드/실행까지는 확인하되, 트레이 아이콘이 안 보이는 경우는 알려진 제약으로 남긴다.
 
+### FR-PANEL-023: 엔진 번들 설치
+- **우선순위**: P1
+- **설명**: 패널 릴리스 자산 하나만 받아도 엔진까지 설치할 수 있어야 한다. 패널 릴리스에 엔진 릴리스 자산을 함께 담고, 설정 화면의 "엔진 설치" 버튼으로 번들된 설치 스크립트를 실행한다(엔진 자체의 설치 로직을 재구현하지 않고 그대로 재사용). 상세는 [panel-arch-bundled-install](panel-arch-bundled-install) 참조.
+- **수용 기준**: 엔진이 설치돼 있지 않은 환경에서 패널 릴리스 zip만 받아 압축을 풀고 실행한 뒤, "엔진 설치" 버튼을 눌러 엔진이 실제로 설치·기동되고(`/status` 응답) 패널이 그 상태를 정상 표시하는 것까지 확인한다.
+
 ## 제약사항
 
 - [engine의 rooster-req-platform](rooster-req-platform)과 달리, 이 프로젝트는 "3개 OS 동일 동작"을 약속하지 않는다 — Ubuntu는 처음부터 best-effort로 명시한다.
+- 배포는 본인 전용으로 범위를 좁힌다 — private 레포 그대로, GitHub 인증된 본인만 릴리스 자산을 받는다([panel-plan-phase-4](panel-plan-phase-4) 참조). 제3자 배포는 범위 밖.
 
 ## 관련 ADR
 
 - [ADR-007: GUI 패널(tool-rooster-panel) 별도 프로젝트 + 기술 스택 결정](007-panel-companion-stack)
+- [ADR-008: 패널 릴리스에 엔진 릴리스 자산을 번들](008-panel-bundles-engine-release)

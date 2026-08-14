@@ -67,6 +67,7 @@
 ## rooster-panel (트레이 상주 상태/조작 패널)
 
 - [ADR-007 (기술 스택 결정)](007-panel-companion-stack)
+- [ADR-008 (엔진 릴리스 번들)](008-panel-bundles-engine-release)
 
 <details>
 <summary>요구사항</summary>
@@ -83,6 +84,7 @@
 - [전체 구조](panel-arch-overview)
 - [창 생명주기 (메모리 목표)](panel-arch-window-lifecycle)
 - [자동 실행 (자체 등록)](panel-arch-autostart)
+- [배포 (엔진 번들 설치)](panel-arch-bundled-install)
 
 </details>
 
@@ -92,5 +94,6 @@
 - [Phase 1 — 트레이 상주 + 상태 모니터링](panel-plan-phase-1)
 - [Phase 2 — 인터랙션 (완료 처리 + 등록)](panel-plan-phase-2)
 - [Phase 3 — 자동 실행 자체 등록](panel-plan-phase-3)
+- [Phase 4 — 배포 (엔진 번들 릴리스)](panel-plan-phase-4)
 
 </details>

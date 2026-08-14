@@ -11,3 +11,4 @@
 | [005](005-lifecycle-os-native) | 엔진 생명주기 OS 네이티브 서비스 매니저 위임 | Accepted | 2026-08-13 |
 | [006](006-notification-crate) | OS 네이티브 알림 크레이트 `notify-rust` 채택 | Accepted | 2026-08-14 |
 | [007](007-panel-companion-stack) | GUI 패널(tool-rooster-panel) 별도 프로젝트 + 기술 스택 결정 | Accepted | 2026-08-14 |
+| [008](008-panel-bundles-engine-release) | 패널 릴리스에 엔진 릴리스 자산을 번들 | Accepted | 2026-08-14 |
