@@ -39,12 +39,12 @@ rooster-panel-macos-arm64.zip
 
 v0.1.0 macOS 실사([panel-plan-phase-4](panel-plan-phase-4) 완료 기준) 중 발견한 갭 — "엔진 설치" 버튼으로 엔진은 `~/Applications/Rooster.app`으로 제대로 설치되지만, 패널 자신은 압축을 푼 자리(예: `~/Downloads/rooster-panel-macos-arm64/`)에 그대로 남는다. 그 상태로 "로그인 시 자동 실행"을 켜면 LaunchAgent가 그 임시 경로를 그대로 가리키게 돼, 나중에 그 폴더를 지우면 자동 실행이 조용히 깨진다.
 
-**결정**: 엔진의 자동 실행이 별도 설치 스크립트가 아니라 앱 자신이 담당하는 것([ADR-007](007-panel-companion-stack))과 같은 이유로, 패널 자신의 Applications 설치도 별도 스크립트가 아니라 **설정 화면의 버튼**이 담당한다.
+**결정(최종)**: 앱 내 "설치" 버튼으로 자기 자신을 Applications에 복사하는 방식을 먼저 구현했으나(panel_install 모듈), 사용자가 macOS 표준 dmg 드래그 설치(.app + Applications 심볼릭 링크 — 흔히 쓰는 그 설치 경험) 쪽을 원해 최종적으로는 **릴리스 패키징 단계에서 `.app` 번들 + dmg를 만드는 방식**으로 교체했다. 이러면 배포되는 유일한 경로가 항상 정식 설치(Applications로 드래그)뿐이라, "임시 위치에서 실행 중일 수 있다"는 전제 자체가 사라져서 자동 실행 경로 우선순위 같은 별도 처리도 필요 없어진다 — 앱 내 설치 버튼 관련 코드(panel_install 모듈)는 커밋했다가 되돌렸다.
 
-- 설정 화면에 "패널을 Applications에 설치" 버튼 추가. 현재 실행 파일이 이미 `~/Applications/RoosterPanel.app/Contents/MacOS/rooster-panel`에서 실행 중이면 "설치됨"으로 표시하고 버튼을 숨긴다.
-- 버튼 클릭 시 현재 실행 중인 바이너리를 그 경로로 복사하고, `CFBundleIdentifier: io.github.align-seongjun.rooster-panel`(자동 실행 LaunchAgent 라벨과 동일한 이름 — [panel-arch-autostart](panel-arch-autostart) 참조) / `LSUIElement: true`(Dock 아이콘 없음 — 트레이 상주 앱이라 엔진의 `.app`과 달리 애초에 UI 요소가 있지만 Dock에는 안 뜨는 게 트레이 유틸리티의 표준 UX)인 `Info.plist`를 작성한다. 이어서 `lsregister -f`로 LaunchServices에 등록해 Spotlight/Launchpad에서 찾을 수 있게 한다. 지금 실행 중인 프로세스는 건드리지 않는다(macOS는 실행 중인 파일을 다른 경로로 복사하는 데 아무 제약이 없다) — 자동 재실행 없이 "Applications 폴더에서 다시 열어달라"는 안내만 표시한다.
-- **자동 실행 등록 경로 개선**: `autostart::macos::enable()`이 LaunchAgent에 쓸 바이너리 경로를 고를 때, `~/Applications/RoosterPanel.app/...`에 이미 설치돼 있으면 그 경로를 쓰고, 아니면 기존처럼 `current_exe()`를 쓴다 — 설치 여부와 무관하게 항상 동작은 하되, 설치돼 있으면 더 안정적인 경로를 우선한다.
-- Windows/Linux의 동등 기능(제대로 된 설치 위치로의 자기 복사)은 이번 범위 밖 — 아직 실기 확인이 안 된 플랫폼이라 macOS에서 패턴이 검증된 뒤 재검토한다.
+- **릴리스 zip → dmg**: 패널의 macOS 릴리스 자산이 `.zip`에서 `.dmg`로 바뀐다. `release.yml`의 macOS 잡이 `RoosterPanel.app` 번들(`Contents/MacOS/rooster-panel`, `Contents/Info.plist`, `Contents/Resources/engine/`에 엔진 릴리스 자산 내장)을 구성한 뒤 `hdiutil create`로 그 옆에 `/Applications` 심볼릭 링크를 더해 dmg를 만든다.
+- **`Info.plist`**: `packaging/macos/Info.plist` 정적 파일(엔진의 기존 관례와 동일한 패턴). `CFBundleIdentifier: io.github.align-seongjun.rooster-panel`(자동 실행 LaunchAgent 라벨과 동일한 이름 — [panel-arch-autostart](panel-arch-autostart) 참조), `LSUIElement: true`(Dock 아이콘 없음 — 트레이 상주 유틸리티의 표준 UX).
+- **엔진 설치 스크립트 경로도 변경**: "엔진 설치" 버튼([FR-PANEL-023](panel-req-lifecycle))이 찾는 `engine/`이 더는 실행 파일의 형제 디렉토리가 아니라, macOS에서는 앱 번들 안 `Contents/Resources/engine/`이다(`current_exe()`의 `../Resources/engine`). Windows/Linux는 여전히 flat zip/tar.gz라 기존처럼 형제 디렉토리를 그대로 쓴다.
+- Windows/Linux의 동등 기능(제대로 된 설치 경험)은 이번 범위 밖 — 아직 실기 확인이 안 된 플랫폼이라 macOS에서 패턴이 검증된 뒤 재검토한다.
 
 ## 제약사항
 

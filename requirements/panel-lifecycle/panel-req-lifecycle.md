@@ -28,8 +28,8 @@
 
 ### FR-PANEL-024: 패널 자체 macOS 앱 설치
 - **우선순위**: P2
-- **설명**: v0.1.0 macOS 실사 중 발견 — 엔진은 "엔진 설치" 버튼으로 `.app`으로 설치되지만 패널 자신은 압축을 푼 임시 위치에 그대로 남아, 그 상태로 자동 실행을 켜면 LaunchAgent가 임시 경로를 가리켜 나중에 그 폴더를 지우면 자동 실행이 조용히 깨진다. 설정 화면에 "Applications에 설치" 버튼을 추가해 `~/Applications/RoosterPanel.app`으로 자기 자신을 복사하고, 자동 실행 등록은 설치된 경로가 있으면 그쪽을 우선하게 한다. macOS만 다룬다(Windows/Linux는 범위 밖). 상세는 [panel-arch-bundled-install](panel-arch-bundled-install) 참조.
-- **수용 기준**: 압축을 푼 임시 위치에서 실행 → "Applications에 설치" 클릭 → `~/Applications/RoosterPanel.app` 생성 확인 → 그 상태에서 자동 실행 체크박스를 켜면 LaunchAgent가 임시 경로가 아니라 설치된 경로를 가리키는지 확인.
+- **설명**: v0.1.0 macOS 실사 중 발견 — 엔진은 "엔진 설치" 버튼으로 `.app`으로 설치되지만 패널 자신은 압축을 푼 임시 위치에 그대로 남는다. 앱 내 "설치" 버튼(자기 자신을 Applications로 복사)을 먼저 구현했으나, macOS 표준 dmg 드래그 설치(.app + Applications 심볼릭 링크) 쪽으로 최종 교체 — 릴리스 패키징 단계에서 `.app` 번들 + dmg를 만들어, 배포되는 유일한 경로가 항상 정식 설치뿐이게 한다. macOS만 다룬다(Windows/Linux는 범위 밖). 상세는 [panel-arch-bundled-install](panel-arch-bundled-install) 참조.
+- **수용 기준**: `v*` 태그 릴리스 시 macOS 자산이 `.dmg`로 생성되고, 그 안에 `RoosterPanel.app` + `Applications` 심볼릭 링크가 나란히 있는지 확인. dmg에서 `RoosterPanel.app`을 Applications로 드래그해 실행한 뒤 "엔진 설치" 버튼이 번들된(`Contents/Resources/engine/`) 엔진 자산으로 정상 동작하는지 확인.
 
 ## 제약사항
 
