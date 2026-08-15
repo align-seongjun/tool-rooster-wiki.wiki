@@ -95,5 +95,6 @@
 - [Phase 2 — 인터랙션 (완료 처리 + 등록)](panel-plan-phase-2)
 - [Phase 3 — 자동 실행 자체 등록](panel-plan-phase-3)
 - [Phase 4 — 배포 (엔진 번들 릴리스)](panel-plan-phase-4)
+- [Phase 5 — 패널 자체 macOS 앱 설치](panel-plan-phase-5)
 
 </details>

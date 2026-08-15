@@ -26,6 +26,11 @@
 - **설명**: 패널 릴리스 자산 하나만 받아도 엔진까지 설치할 수 있어야 한다. 패널 릴리스에 엔진 릴리스 자산을 함께 담고, 설정 화면의 "엔진 설치" 버튼으로 번들된 설치 스크립트를 실행한다(엔진 자체의 설치 로직을 재구현하지 않고 그대로 재사용). 상세는 [panel-arch-bundled-install](panel-arch-bundled-install) 참조.
 - **수용 기준**: 엔진이 설치돼 있지 않은 환경에서 패널 릴리스 zip만 받아 압축을 풀고 실행한 뒤, "엔진 설치" 버튼을 눌러 엔진이 실제로 설치·기동되고(`/status` 응답) 패널이 그 상태를 정상 표시하는 것까지 확인한다.
 
+### FR-PANEL-024: 패널 자체 macOS 앱 설치
+- **우선순위**: P2
+- **설명**: v0.1.0 macOS 실사 중 발견 — 엔진은 "엔진 설치" 버튼으로 `.app`으로 설치되지만 패널 자신은 압축을 푼 임시 위치에 그대로 남아, 그 상태로 자동 실행을 켜면 LaunchAgent가 임시 경로를 가리켜 나중에 그 폴더를 지우면 자동 실행이 조용히 깨진다. 설정 화면에 "Applications에 설치" 버튼을 추가해 `~/Applications/RoosterPanel.app`으로 자기 자신을 복사하고, 자동 실행 등록은 설치된 경로가 있으면 그쪽을 우선하게 한다. macOS만 다룬다(Windows/Linux는 범위 밖). 상세는 [panel-arch-bundled-install](panel-arch-bundled-install) 참조.
+- **수용 기준**: 압축을 푼 임시 위치에서 실행 → "Applications에 설치" 클릭 → `~/Applications/RoosterPanel.app` 생성 확인 → 그 상태에서 자동 실행 체크박스를 켜면 LaunchAgent가 임시 경로가 아니라 설치된 경로를 가리키는지 확인.
+
 ## 제약사항
 
 - [engine의 rooster-req-platform](rooster-req-platform)과 달리, 이 프로젝트는 "3개 OS 동일 동작"을 약속하지 않는다 — Ubuntu는 처음부터 best-effort로 명시한다.

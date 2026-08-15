@@ -35,10 +35,22 @@ rooster-panel-macos-arm64.zip
 - 버튼 클릭 시 자신의 실행 파일 경로(`current_exe()`) 기준 형제 디렉토리 `engine/`에서 OS에 맞는 설치 스크립트(`install.sh`/`install.ps1`)를 찾아 실행한다. 스크립트가 없으면(예: zip이 아니라 단일 바이너리만 따로 복사해 실행한 경우) 에러 메시지로 안내한다.
 - 설치 스크립트의 표준출력/표준에러를 캡처해 성공/실패를 설정 화면에 그대로 노출한다 — 특히 macOS `install.sh`의 `/usr/local/bin/rooster` 심볼릭 링크 생성 단계는 `sudo`가 필요할 수 있는데, GUI 서브프로세스에는 대화형 터미널이 없어 비밀번호 프롬프트가 뜰 수 없다. 이 단계 실패는 핵심 목표(LaunchAgent 등록으로 엔진이 백그라운드에서 도는 것)에는 영향이 없으므로 **알려진 제약으로 남기고, 실패해도 나머지 설치는 계속 진행**하게 한다(엔진 `install.sh` 자체가 각 단계를 개별 실패 허용 구조로 이미 짜여 있음 — 필요 시 이 단계만 스크립트에서 무시 처리).
 
+### 패널 자체 macOS 앱 설치 (FR-PANEL-024)
+
+v0.1.0 macOS 실사([panel-plan-phase-4](panel-plan-phase-4) 완료 기준) 중 발견한 갭 — "엔진 설치" 버튼으로 엔진은 `~/Applications/Rooster.app`으로 제대로 설치되지만, 패널 자신은 압축을 푼 자리(예: `~/Downloads/rooster-panel-macos-arm64/`)에 그대로 남는다. 그 상태로 "로그인 시 자동 실행"을 켜면 LaunchAgent가 그 임시 경로를 그대로 가리키게 돼, 나중에 그 폴더를 지우면 자동 실행이 조용히 깨진다.
+
+**결정**: 엔진의 자동 실행이 별도 설치 스크립트가 아니라 앱 자신이 담당하는 것([ADR-007](007-panel-companion-stack))과 같은 이유로, 패널 자신의 Applications 설치도 별도 스크립트가 아니라 **설정 화면의 버튼**이 담당한다.
+
+- 설정 화면에 "패널을 Applications에 설치" 버튼 추가. 현재 실행 파일이 이미 `~/Applications/RoosterPanel.app/Contents/MacOS/rooster-panel`에서 실행 중이면 "설치됨"으로 표시하고 버튼을 숨긴다.
+- 버튼 클릭 시 현재 실행 중인 바이너리를 그 경로로 복사하고, `CFBundleIdentifier: io.github.align-seongjun.rooster-panel`(자동 실행 LaunchAgent 라벨과 동일한 이름 — [panel-arch-autostart](panel-arch-autostart) 참조) / `LSUIElement: true`(Dock 아이콘 없음 — 트레이 상주 앱이라 엔진의 `.app`과 달리 애초에 UI 요소가 있지만 Dock에는 안 뜨는 게 트레이 유틸리티의 표준 UX)인 `Info.plist`를 작성한다. 이어서 `lsregister -f`로 LaunchServices에 등록해 Spotlight/Launchpad에서 찾을 수 있게 한다. 지금 실행 중인 프로세스는 건드리지 않는다(macOS는 실행 중인 파일을 다른 경로로 복사하는 데 아무 제약이 없다) — 자동 재실행 없이 "Applications 폴더에서 다시 열어달라"는 안내만 표시한다.
+- **자동 실행 등록 경로 개선**: `autostart::macos::enable()`이 LaunchAgent에 쓸 바이너리 경로를 고를 때, `~/Applications/RoosterPanel.app/...`에 이미 설치돼 있으면 그 경로를 쓰고, 아니면 기존처럼 `current_exe()`를 쓴다 — 설치 여부와 무관하게 항상 동작은 하되, 설치돼 있으면 더 안정적인 경로를 우선한다.
+- Windows/Linux의 동등 기능(제대로 된 설치 위치로의 자기 복사)은 이번 범위 밖 — 아직 실기 확인이 안 된 플랫폼이라 macOS에서 패턴이 검증된 뒤 재검토한다.
+
 ## 제약사항
 
 - 패널 릴리스는 같은 시점에 이미 존재하는 엔진 릴리스에 의존한다 — 엔진 릴리스가 없으면 패널 릴리스 빌드가 실패한다(순서: 엔진 태그·릴리스 → 패널 태그·릴리스).
 - 두 레포 버전 호환성을 명시적으로 추적하지 않는다 — 항상 엔진의 "최신" 릴리스를 가져온다. 향후 엔진 API가 하위호환을 깨는 변경을 하게 되면 이 가정을 재검토해야 한다.
+- 패널 자체 설치는 macOS만 다룬다 — Windows/Linux는 범위 밖(위 참조).
 
 ## 관련 ADR
 
