@@ -12,6 +12,7 @@
 ## 제약사항
 
 - 3개 OS의 서비스 등록 절차(launchd plist, systemd unit, Windows 서비스 등록)는 플랫폼별로 다름 — Phase 5(엔진 생명주기)에서 각각 구현
+- **Windows는 콘솔 창 처리와 로그 위치가 다른 두 OS와 다름**: 작업 스케줄러가 콘솔 서브시스템 바이너리인 `rooster.exe`를 띄우면 Windows가 콘솔 창을 붙여주는데, 그 창이 로그인마다 떠 있고 닫으면 엔진까지 죽는다(엔진 이슈 #50). 같은 바이너리가 CLI로도 동작하므로 `windows_subsystem = "windows"`는 쓸 수 없어(CLI 출력이 통째로 사라짐), 상주 모드(`serve`)에서만 `FreeConsole`로 콘솔에서 분리한다. 분리하면 stdout/stderr가 갈 곳이 없어지므로 Windows에서만 로그를 파일(DB와 같은 디렉토리의 `rooster.log`, 1MB 초과 시 `.old`로 1회 회전)에 직접 쓴다. macOS/Linux는 launchd `StandardOutPath`/`StandardErrorPath`와 systemd journal이 이미 받아 적으므로 stderr 그대로 두어, 플랫폼마다 로그가 한 곳에만 있게 한다.
 - `status`가 보여줄 "마지막 스케줄 체크 시각"은 프로세스 생존과 스케줄러 루프 동작을 구분하기 위한 핵심 필드 ([status 요구사항](rooster-req-status) 참조)
 
 ## 관련 ADR
