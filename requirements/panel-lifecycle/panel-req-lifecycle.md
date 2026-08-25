@@ -42,6 +42,11 @@
 - **설명**: Windows에는 macOS의 dmg 드래그 설치 같은 관례가 없어 `packaging/windows/install.ps1`을 대화형 스크립트로 제공한다 — 설치 경로(기본값 `%LOCALAPPDATA%\RoosterPanel`, Program Files는 관리자 권한이 필요해 제외), 자동 실행 등록 여부, 바탕화면 바로가기 생성 여부를 순서대로 묻는다. 자동 실행은 패널 앱 설정의 체크박스와 같은 레지스트리 키를 써서 양쪽이 항상 일관된다. 짝인 `uninstall.ps1`도 제공.
 - **수용 기준**: Windows 실기에서 스크립트를 실행해 설치 경로 지정(기본값 포함)/자동 실행 등록/바탕화면 바로가기가 각각 의도대로 동작하는지 확인(사용자 예정 — 개발 환경이 macOS라 로컬 검증은 스크립트 리뷰까지만).
 
+### FR-PANEL-027: 엔진 자동 실행 등록/해제
+- **우선순위**: P1
+- **설명**: 패널 설정 화면에 "엔진도 로그인 시 자동 실행" 체크박스를 둔다 — 엔진 설치 자체는 여전히 사용자가 `install.sh`/`register-task.ps1`로 직접 하지만(FR-PANEL-023, 변경 없음), 자동 실행 켜기/끄기는 그 스크립트를 다시 찾아 실행하지 않고 패널에서 바로 처리한다. 패널이 엔진의 LaunchAgent plist(macOS)/systemd user unit(Linux)/Scheduled Task(Windows)를 자기 코드로 직접 쓰고 지운다 — 등록/해제만 하고 지금 실행 중인 엔진 프로세스는 건드리지 않는다(켜도 즉시 시작 안 함, 꺼도 즉시 종료 안 함 — 둘 다 다음 로그인부터 적용). 상세는 [ADR-010](010-panel-manages-engine-autostart) 참조.
+- **수용 기준**: 체크박스를 켜고 재로그인하면 엔진(`rooster serve`)이 자동으로 뜬다. 끄고 재로그인하면 안 뜬다. 체크박스를 조작하는 동안 지금 실행 중인 엔진 프로세스(있다면)는 끊김 없이 계속 응답한다.
+
 ## 제약사항
 
 - [engine의 rooster-req-platform](rooster-req-platform)과 달리, 이 프로젝트는 "3개 OS 동일 동작"을 약속하지 않는다 — Ubuntu는 처음부터 best-effort로 명시한다.
@@ -51,3 +56,4 @@
 
 - [ADR-007: GUI 패널(tool-rooster-panel) 별도 프로젝트 + 기술 스택 결정](007-panel-companion-stack)
 - [ADR-008: 패널 릴리스에 엔진 릴리스 자산을 번들](008-panel-bundles-engine-release)
+- [ADR-010: 패널이 엔진의 로그인 시 자동 실행 등록을 대신 관리](010-panel-manages-engine-autostart)
