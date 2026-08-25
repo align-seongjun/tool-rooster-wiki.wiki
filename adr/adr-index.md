@@ -14,3 +14,4 @@
 | [008](008-panel-bundles-engine-release) | 패널 릴리스에 엔진 릴리스 자산을 번들 | Accepted | 2026-08-14 |
 | [009](009-panel-overlay-mode) | 패널 오버레이 모드 — 동작 방식 및 즐겨찾기 저장 위치 | Accepted | 2026-08-17 |
 | [010](010-panel-manages-engine-autostart) | 패널이 엔진의 로그인 시 자동 실행 등록을 대신 관리 | Accepted | 2026-08-25 |
+| [011](011-panel-popup-tab-navigation) | 패널 팝업창을 탭 3개(숙제/등록/설정)로 재구성 | Accepted | 2026-08-26 |
