@@ -16,8 +16,8 @@ SQLite 스키마는 `games` / `tasks` / `completions` 3개 테이블로 구성�
 
 - `game_ref` (`games.name` 참조)
 - `task_name`
-- `period_type` (`daily` / `weekly` / `monthly` / `once`)
-- `reset_rule` — periodic 타입 전용, TEXT. 형식(Phase 1 엔진 구현에서 확정): daily는 `HH:MM`(예: `09:00`), weekly는 `{MON|TUE|WED|THU|FRI|SAT|SUN} HH:MM`(예: `MON 09:00`), monthly는 `{일자} HH:MM`(예: `1 09:00`) — 그 달에 없는 일자(예: 31일인 2월)는 말일로 clamp한다
+- `period_type` (`daily` / `weekly` / `monthly` / `once` / `custom`)
+- `reset_rule` — periodic 타입 전용, TEXT. 형식(Phase 1 엔진 구현에서 확정): daily는 `HH:MM`(예: `09:00`), weekly는 `{MON|TUE|WED|THU|FRI|SAT|SUN} HH:MM`(예: `MON 09:00`), monthly는 `{일자} HH:MM`(예: `1 09:00`) — 그 달에 없는 일자(예: 31일인 2월)는 말일로 clamp한다. custom은 `{간격(일)} {기준일시}`(예: `14 2026-08-01T09:00:00`, 이슈 #42 — 격주/N주 등 임의 간격 지원) — 기준일시는 첫 주기의 시작이자 매 주기 리셋 시각을 정하고, 이후 주기는 그로부터 간격만큼씩 반복된다. 현재 시각이 기준일시보다 이전이어도 "주기 없음"으로 보지 않고 과거 방향으로 계산해 항상 현재 주기를 갖는다(다른 period_type들과 같은 불변식)
 - `notify_before_minutes` — 마감 몇 분 전에 알림을 보낼지
 - `enabled` — 잠시 중단(삭제 없이 비활성화)
 
