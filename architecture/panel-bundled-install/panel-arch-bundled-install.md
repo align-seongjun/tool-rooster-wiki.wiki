@@ -16,7 +16,7 @@ rooster-panel[.exe]
 install.ps1 / uninstall.ps1      (Windows만)
 engine/
 ├── rooster[.exe]
-├── install.sh 또는 register-task.ps1 (+ uninstall)
+├── install.sh 또는 install.ps1 (+ uninstall, 이슈 #55 이후 자동 실행/알림 발신자 등록은 enable/disable-*.{sh,ps1}로 더 분리됨)
 └── Info.plist, *.plist.template / rooster.service (OS별로 다름 — rooster-arch-lifecycle 참조)
 
 # macOS(dmg)
@@ -41,7 +41,7 @@ engine/                            (.app 밖 — Finder에서 바로 보임)
 
 ### 엔진 미설치 시 패널의 역할 (FR-PANEL-023)
 
-패널은 엔진 설치를 실행하지도, 폴더를 열어 안내하지도 않는다 — `/status` 폴링이 실패하면 "연결 안 됨" 상태에 "다운로드한 패키지의 `engine/install.sh`(또는 `register-task.ps1`)를 실행해주세요"라는 안내 텍스트만 표시한다.
+패널은 엔진 설치를 실행하지도, 폴더를 열어 안내하지도 않는다 — `/status` 폴링이 실패하면 "연결 안 됨" 상태에 "다운로드한 패키지의 `engine/install.sh`(또는 `install.ps1`)를 실행해주세요"라는 안내 텍스트만 표시한다.
 
 이전에는 설정 화면의 "엔진 설치" 버튼이 번들된 스크립트를 대신 실행해줬으나(engine_install.rs 모듈), macOS dmg로 전환하며 엔진 자산이 `.app` 내부(Finder에 안 보이는 위치)에 들어가게 되자 "패널이 대신 처리"가 오히려 사용자에게 불투명하다고 판단해 제거했다 — 엔진 자산을 `.app`/실행 파일 밖 최상위로 꺼내는 것과 세트로 진행한 결정이다.
 

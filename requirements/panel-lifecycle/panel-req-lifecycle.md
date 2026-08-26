@@ -24,7 +24,7 @@
 ### FR-PANEL-023: 엔진 릴리스 자산 번들 (설치는 사용자가 직접)
 - **우선순위**: P1
 - **설명**: 패널 릴리스 자산 하나만 받아도 엔진 설치 스크립트까지 같이 받을 수 있어야 한다. 패널 릴리스에 엔진 릴리스 자산을 함께 담되, **패널 앱이 그 스크립트를 대신 실행하거나 폴더를 열어 안내하지 않는다** — 처음에는 설정 화면의 "엔진 설치" 버튼이 담당했으나, macOS dmg가 `.app` 내부(Finder에 안 보이는 위치)에 엔진 자산을 감추게 되면서 "패널이 대신 처리"가 오히려 불투명하다고 판단해 제거했다. 대신 엔진 자산을 dmg/zip **최상위**(앱 옆)에 둬서 사용자가 직접 찾아 실행하기 쉽게 하고, 패널은 "연결 안 됨" 상태에 안내 텍스트만 표시한다. 설치 절차 전체는 [INSTALL.md](https://github.com/align-seongjun/tool-rooster-panel/blob/main/INSTALL.md)(릴리스 페이지에도 그대로 노출)에 정리한다. 상세는 [panel-arch-bundled-install](panel-arch-bundled-install) 참조.
-- **수용 기준**: 엔진이 설치돼 있지 않은 환경에서 패널 릴리스 자산만 받아 INSTALL.md 절차대로 `engine/install.sh`(또는 `register-task.ps1`)를 직접 실행 → 엔진이 뜬 뒤(`/status` 응답) 패널을 열면 정상 상태로 표시되는 것까지 확인한다.
+- **수용 기준**: 엔진이 설치돼 있지 않은 환경에서 패널 릴리스 자산만 받아 INSTALL.md 절차대로 `engine/install.sh`(또는 `install.ps1`)를 직접 실행 → 엔진이 뜬 뒤(`/status` 응답) 패널을 열면 정상 상태로 표시되는 것까지 확인한다.
 
 ### FR-PANEL-024: 패널 자체 macOS 앱 설치
 - **우선순위**: P2
@@ -44,7 +44,7 @@
 
 ### FR-PANEL-027: 엔진 자동 실행 등록/해제
 - **우선순위**: P1
-- **설명**: 패널 설정 화면에 "엔진도 로그인 시 자동 실행" 체크박스를 둔다 — 엔진 설치 자체는 여전히 사용자가 `install.sh`/`register-task.ps1`로 직접 하지만(FR-PANEL-023, 변경 없음), 자동 실행 켜기/끄기는 그 스크립트를 다시 찾아 실행하지 않고 패널에서 바로 처리한다. 패널이 엔진의 LaunchAgent plist(macOS)/systemd user unit(Linux)/Scheduled Task(Windows)를 자기 코드로 직접 쓰고 지운다 — 등록/해제만 하고 지금 실행 중인 엔진 프로세스는 건드리지 않는다(켜도 즉시 시작 안 함, 꺼도 즉시 종료 안 함 — 둘 다 다음 로그인부터 적용). 상세는 [ADR-010](010-panel-manages-engine-autostart) 참조.
+- **설명**: 패널 설정 화면에 "엔진도 로그인 시 자동 실행" 체크박스를 둔다 — 엔진 설치 자체는 여전히 사용자가 `install.sh`/`install.ps1`로 직접 하지만(FR-PANEL-023, 변경 없음), 자동 실행 켜기/끄기는 그 스크립트를 다시 찾아 실행하지 않고 패널에서 바로 처리한다(엔진도 이후 이슈 #55에서 `enable-autostart.*`/`disable-autostart.*`로 자동 실행만 독립 재실행 가능하게 뺐지만, 패널은 여전히 GUI 체크박스로 즉시 토글하는 자체 UX를 유지한다). 패널이 엔진의 LaunchAgent plist(macOS)/systemd user unit(Linux)/Scheduled Task(Windows)를 자기 코드로 직접 쓰고 지운다 — 등록/해제만 하고 지금 실행 중인 엔진 프로세스는 건드리지 않는다(켜도 즉시 시작 안 함, 꺼도 즉시 종료 안 함 — 둘 다 다음 로그인부터 적용). 상세는 [ADR-010](010-panel-manages-engine-autostart) 참조.
 - **수용 기준**: 체크박스를 켜고 재로그인하면 엔진(`rooster serve`)이 자동으로 뜬다. 끄고 재로그인하면 안 뜬다. 체크박스를 조작하는 동안 지금 실행 중인 엔진 프로세스(있다면)는 끊김 없이 계속 응답한다.
 
 ## 제약사항
