@@ -27,13 +27,17 @@ engine/                            (.app 밖 — Finder에서 바로 보임)
 
 ### CI 워크플로우
 
-패널의 GitHub Actions 릴리스 워크플로우(`v*` 태그 트리거, 엔진의 [release.yml](https://github.com/align-seongjun/tool-rooster-engine/blob/main/.github/workflows/release.yml)과 동일한 3-OS 매트릭스 구조를 따름)가 각 OS 잡에서:
+패널의 GitHub Actions 릴리스 워크플로우(`v*` 태그 트리거)가:
 
 1. 패널을 `cargo build --release`로 빌드
-2. `gh release download --repo align-seongjun/tool-rooster-engine <최신 태그> --pattern <해당 OS 자산 패턴>`으로 엔진 릴리스 자산을 받아 `engine/`에 압축 해제
-3. OS별로 패키징(아래 참조) 후 GitHub Release에 첨부, 릴리스 노트는 `INSTALL.md`를 `body_path`로 그대로 사용(3개 OS 잡이 각각 같은 내용으로 덮어써도 무방)
+2. `gh release download --repo align-seongjun/tool-rooster-engine <최신 태그> --pattern "rooster-windows-*.zip"`으로 엔진의 Windows 릴리스 자산을 받아 `engine/`에 압축 해제
+3. Windows용으로 패키징(아래 참조) 후 GitHub Release에 첨부, 릴리스 노트는 `INSTALL.md`를 `body_path`로 그대로 사용
 
 2단계는 기본 `GITHUB_TOKEN`(자신의 레포로 범위가 한정됨)으로는 private인 `tool-rooster-engine`의 Release를 못 읽으므로, 두 레포 모두에 read 권한이 있는 PAT를 패널 레포 시크릿(`ENGINE_REPO_PAT` 등)으로 등록해 사용한다.
+
+원래는 Windows/macOS/Ubuntu 3-OS 매트릭스였으나, Ubuntu 잡의 반복적인 레이스 컨디션 실패로 Windows 단일 잡으로 단순화했다(2026-08-17, 패널 이슈 #42) — macOS는 개발자가 로컬에서 직접 빌드해 쓴다. 엔진도 같은 이유로 뒤이어 Windows 단일 잡으로 맞췄다(2026-08-25, 엔진 이슈 #39).
+
+**엔진·패널 릴리스 주기는 분리돼 있다(2026-08-26~)**: 이 워크플로우 2단계가 "항상 엔진의 최신 릴리스"를 받아가는 건 여전히 사실이지만, 그건 **패널이 재릴리스되는 시점**의 얘기다. 엔진에 새 버그 수정이 나왔다고 해서 패널을 자동으로 같이 재릴리스하지는 않는다(패널 빌드가 엔진보다 훨씬 무거워 — 의존성 약 2배 — 매번 같이 재릴리스하는 건 낭비라고 판단). 즉 패널 안에 번들된 엔진은 **패널이 마지막으로 재릴리스된 시점의 엔진 버전**으로 고정돼 있고, 그 사이 엔진이 여러 번 업데이트됐을 수 있다 — 최신 엔진이 필요하면 wiki 공개 미러에 별도로 올라가는 엔진 zip을 따로 받으면 된다.
 
 ### 엔진 미설치 시 패널의 역할 (FR-PANEL-023)
 
@@ -54,8 +58,8 @@ v0.1.0 macOS 실사([panel-plan-phase-4](panel-plan-phase-4) 완료 기준) 중 
 
 ## 제약사항
 
-- 패널 릴리스는 같은 시점에 이미 존재하는 엔진 릴리스에 의존한다 — 엔진 릴리스가 없으면 패널 릴리스 빌드가 실패한다(순서: 엔진 태그·릴리스 → 패널 태그·릴리스).
-- 두 레포 버전 호환성을 명시적으로 추적하지 않는다 — 항상 엔진의 "최신" 릴리스를 가져온다. 향후 엔진 API가 하위호환을 깨는 변경을 하게 되면 이 가정을 재검토해야 한다.
+- 패널 릴리스는 그 시점에 이미 존재하는 엔진 릴리스에 의존한다 — 엔진 릴리스가 없으면 패널 릴리스 빌드가 실패한다(순서: 엔진 태그·릴리스 → 패널 태그·릴리스).
+- 두 레포 버전 호환성을 명시적으로 추적하지 않는다 — 패널이 재릴리스되는 시점 기준으로 엔진의 "최신" 릴리스를 가져온다(다만 위에서 설명했듯 패널 재릴리스 자체가 엔진 변경마다 자동으로 일어나지는 않는다). 향후 엔진 API가 하위호환을 깨는 변경을 하게 되면 이 가정을 재검토해야 한다.
 - 패널 자체 설치(정식 설치 경로 확보)는 macOS(dmg)와 Windows(install.ps1)만 다룬다 — Linux는 범위 밖.
 
 ## 관련 ADR
