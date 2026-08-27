@@ -16,7 +16,7 @@
 
 ## 마감 임박 알림
 
-엔진이 백그라운드 스케줄 체크 루프로 `notify-before` 시점에 도달한 숙제를 OS 네이티브 토스트로 알린다. 순간 이벤트 알림이며, 상시 열람용 오버레이 GUI(후순위)와는 목적이 다르다. → [상세](rooster-req-notification)
+엔진이 백그라운드 스케줄 체크 루프로 `notify-before` 시점에 도달한 숙제를 OS 네이티브 토스트로 알린다. 순간 이벤트 알림이며, 상시 열람용 오버레이 GUI(후순위)와는 목적이 다르다. 알림을 발송하는 엔진은 standalone `rooster`(OS 서비스 상주) 또는 패널이 감독하는 번들 엔진([ADR-013](013-panel-spawns-bundled-engine)) 중 하나다. → [상세](rooster-req-notification)
 
 ## CLI 파일 입출력 (import/export)
 
