@@ -99,7 +99,7 @@
   전용으로 재작성**된다 — 패널 `engine_autostart` 모듈(ADR-010)의 매핑이 깨지지
   않도록. 다만 패널은 여전히 plist를 `RunAtLoad=true`로 직접 쓰므로, 이 ADR 반영
   후 패널 쪽도 "register + enable-autostart" 2단계로 맞추는 후속 작업이 필요하다
-  (`tool-rooster-panel` 별도 이슈).
+  (`tool-rooster-panel` 이슈 #81).
 - `install`/`uninstall`은 4개 스크립트를 조합하는 얇은 오케스트레이터가 된다.
 - 새 문서 `SERVICE-SETUP.md`가 릴리스에 포함되고 설치 위치로도 복사된다 —
   "당장은 등록 안 하지만 나중에 서비스/자동시작을 켜는 법"을 OS별로 안내.
