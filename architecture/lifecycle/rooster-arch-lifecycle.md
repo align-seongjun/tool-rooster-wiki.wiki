@@ -16,13 +16,15 @@
 
 | 축 | 의미 | macOS | Linux | Windows |
 |----|------|-------|-------|---------|
-| **① 등록** | 매니저가 job을 앎 (실행법 + 재시작 정책) | `~/Library/LaunchAgents/`의 plist 존재 | `~/.config/systemd/user/rooster.service` 존재 | Scheduled Task `Rooster` 존재 |
-| **② 자동시작** | 로그인·부팅 시 자동 기동 | plist `RunAtLoad` 키 | `systemctl --user enable` | `AtLogOn` 트리거 활성 |
-| **③ 실행 상태** | 지금 떠 있는가 | `launchctl kickstart`/`kill` | `systemctl --user start`/`stop` | `Start`/`Stop-ScheduledTask` |
+| **① 등록** | 매니저가 job을 앎 (실행법 + 재시작 정책) | plist + `launchctl bootstrap` | `~/.config/systemd/user/rooster.service` + `daemon-reload` | Scheduled Task `Rooster` |
+| **② 자동시작** | 로그인·부팅 시 자동 기동 | `launchctl enable`/`disable` | `systemctl --user enable`/`disable` | `AtLogOn` 트리거 `Enabled` 토글 |
+| **③ 실행 상태** | 지금 떠 있는가 | (①과 결합) | `systemctl --user start`/`stop` | `Start`/`Stop-ScheduledTask` |
 
-스크립트 4종: `register-service`(① 등록만, stopped·autostart off) / `unregister-service`(③→②→① 역순 정리) / `enable-autostart`(② ON, 선행: 등록됨) / `disable-autostart`(② OFF). ③ 전용 스크립트는 없다 — 매니저 표준 명령을 `SERVICE-SETUP.md`에 명시하고, `install`의 "지금 실행할까요?" 프롬프트가 그 명령을 호출한다.
+**macOS는 ①·③ 결합**: plist의 crash 재시작용 `KeepAlive` 때문에 launchd는 plist가 로드되는 순간(`bootstrap`·로그인) `RunAtLoad` 값과 무관하게 프로그램을 바로 띄운다. "등록했지만 실행 안 함" 상태가 없고, ② 게이트는 `RunAtLoad`가 아니라 `launchctl enable/disable`다(`disable`이면 로그인 때 로드 자체를 안 함). Linux/Windows는 등록·실행·자동시작이 각각 별도 명령이라 3축 완전 분리.
 
-`install`은 바이너리 + 스크립트 4종 + `uninstall` + 알림발신자 스크립트 + plist/unit 템플릿 + `rooster.env.example`를 전부 설치 위치로 복사한다(자족적) — 릴리스 폴더를 지운 뒤에도 토글·재등록·제거가 가능해야 하므로. 프롬프트는 3단(Q1 등록 게이트 → Q2 지금 실행 → Q3 자동시작)이고 Q1=n이면 이후를 건너뛰고 `rooster run` 포그라운드만 안내한다.
+스크립트 4종: `register-service`(① 등록 — macOS는 ③ 실행까지) / `unregister-service`(③→②→① 역순 정리) / `enable-autostart`(② ON, 선행: 등록됨) / `disable-autostart`(② OFF). Linux/Windows의 ③(지금 켜기/끄기) 전용 스크립트는 없다 — 매니저 표준 명령을 `SERVICE-SETUP.md`에 명시하고 `install`의 "지금 실행?" 프롬프트가 호출한다.
+
+`install`은 바이너리 + 스크립트 4종 + `uninstall` + 알림발신자 스크립트 + plist/unit 템플릿 + `rooster.env.example`를 전부 설치 위치로 복사한다(자족적) — 릴리스 폴더를 지운 뒤에도 토글·재등록·제거가 가능해야 하므로. 프롬프트는 Q1 등록 게이트 → Q2 지금 실행(Linux/Windows만) → Q3 자동시작이고, Q1=n이면 이후를 건너뛰고 `rooster run` 포그라운드만 안내한다.
 
 ## 제약사항
 

@@ -23,38 +23,40 @@
 
 상주 프로세스의 생명주기를 **3축**으로 나누고, 스크립트를 그 축에 맞춰 재구성한다.
 
-| 축 | 의미 | 산출물/명령 |
-|----|------|-------------|
-| **① 등록(registration)** | 서비스 매니저가 job을 앎 — 실행 방법 + 재시작 정책이 plist/unit/task로 존재 | plist 파일 / systemd unit / Scheduled Task 정의 |
-| **② 자동시작(autostart)** | 로그인·부팅 시 자동 기동 | `RunAtLoad` 키 / `systemctl --user enable` / `AtLogOn` 트리거 활성 |
-| **③ 실행 상태(activation)** | 지금 이 순간 떠 있는가 | `launchctl kickstart\|kill` / `systemctl --user start\|stop` / `Start\|Stop-ScheduledTask` |
+| 축 | 의미 | macOS | Linux | Windows |
+|----|------|-------|-------|---------|
+| **① 등록(registration)** | 매니저가 job을 앎 (실행법 + 재시작 정책) | plist + `launchctl bootstrap` | systemd unit 파일 + `daemon-reload` | Scheduled Task 정의 |
+| **② 자동시작(autostart)** | 로그인·부팅 시 자동 기동 | `launchctl enable`/`disable` | `systemctl --user enable`/`disable` | `AtLogOn` 트리거 `Enabled` 토글 |
+| **③ 실행 상태(activation)** | 지금 이 순간 떠 있는가 | (①과 결합 — 아래) | `systemctl --user start`/`stop` | `Start`/`Stop-ScheduledTask` |
+
+**macOS는 ①과 ③이 분리되지 않는다.** plist에 crash 재시작용 `KeepAlive`가 있으면
+launchd는 그 plist가 로드되는 순간(=`bootstrap` 또는 로그인) `RunAtLoad` 값과
+무관하게 프로그램을 바로 띄운다. 그래서 macOS `register-service`는 곧 실행까지
+하고, "등록했지만 실행은 안 함" 상태는 launchd로 표현할 수 없다. `RunAtLoad`는
+사실상 무의미하고, 로그인 자동시작(②)의 실제 게이트는 `launchctl enable/disable`
+상태다 — `disable`된 서비스는 로그인 때 launchd가 로드 자체를 안 하므로 KeepAlive도
+발동하지 않는다. Linux/systemd·Windows/작업 스케줄러는 등록과 실행이 별도 명령이라
+3축이 완전히 분리된다.
 
 ### 4개 스크립트 (macOS/Linux `.sh`, Windows `.ps1`)
 
 | 스크립트 | 하는 일 | 선행조건 |
 |----------|---------|---------|
-| `register-service` | ① 정의를 등록만 한다 (stopped, autostart off) | 파일이 설치 위치에 있어야 |
+| `register-service` | ① 등록 (macOS는 ③ 실행까지). Linux/Windows는 stopped·autostart off | 파일이 설치 위치에 있어야 |
 | `unregister-service` | ③ 중지 → ② 해제 → ① 정의 삭제 | — |
-| `enable-autostart` | ② ON | `register-service` 완료 (없으면 친절한 에러) |
-| `disable-autostart` | ② OFF | — |
+| `enable-autostart` | ② ON — macOS `launchctl enable` / Linux `systemctl --user enable` / Windows 트리거 `Enabled=$true` | `register-service` 완료 (없으면 친절한 에러) |
+| `disable-autostart` | ② OFF — 대응 `disable` / 트리거 `Enabled=$false` | — |
 
-③(지금 켜기/끄기)에는 전용 스크립트를 두지 않는다 — 매니저 표준 명령이 이미
-그 일을 하고, `install`의 "지금 바로 실행할까요?" 프롬프트가 내부적으로 그
-명령을 호출한다. `SERVICE-SETUP.md`에 OS별로 명시한다.
+③(Linux/Windows에서 지금 켜기/끄기)에는 전용 스크립트를 두지 않는다 — 매니저 표준
+명령(`systemctl --user start|stop`, `Start|Stop-ScheduledTask`)을 `SERVICE-SETUP.md`에
+명시하고, `install`의 "지금 실행?" 프롬프트가 그 명령을 호출한다. macOS는 `register`가
+곧 실행이라 이 프롬프트가 없다.
 
-### OS별 ② 토글 메커니즘
+### Windows 트리거 토글
 
-- **macOS**: plist는 항상 `~/Library/LaunchAgents/`에 두고, `RunAtLoad` 키가 ②
-  토글이다. `register-service`는 `RunAtLoad=false`로 쓰고 `launchctl bootstrap`
-  + `kickstart`로 지금만 띄운다(다음 로그인엔 로드는 되지만 프로그램은 안 뜸).
-  `enable-autostart`는 `PlistBuddy`로 `RunAtLoad`를 `true`로 바꾸고 리로드.
-  `launchctl load/unload` → `bootstrap/bootout/kickstart`로 현대화한다.
-- **Linux**: `systemctl --user start`(③)와 `enable`(②)가 이미 분리돼 있어 그대로
-  매핑된다. `register-service` = `cp` unit + `daemon-reload` + `start`.
-- **Windows**: Scheduled Task는 트리거가 정의에 붙어다닌다. `register-service`가
-  `AtLogOn` 트리거를 **비활성 상태로** 달아 등록하고, `enable/disable-autostart`가
-  그 트리거의 `Enabled`만 토글한다(트리거 배열을 비우는 게 `Set-ScheduledTask`로
-  까다로워서).
+Scheduled Task는 트리거가 정의에 붙어다닌다. `register-service`가 `AtLogOn`
+트리거를 **비활성 상태로** 달아 등록하고, `enable/disable-autostart`가 그 트리거의
+`Enabled`만 토글한다(트리거 배열을 비우는 게 `Set-ScheduledTask`로 까다로워서).
 
 ### 자족적 install
 
@@ -74,12 +76,14 @@
 1. 파일 배치 (항상)  : 바이너리 + 스크립트 + 템플릿 + rooster.env.example
                        + CLI 링크/PATH + 알림 발신자 등록(mac/win)
 2. Q1 "서비스로 등록할까요?" (Y/n)
-     n → 종료. Q2·Q3 안 물음. rooster run 포그라운드 안내 + SERVICE-SETUP.md 경로
-     Y → register-service (정의 등록, stopped, autostart off)
-3. Q2 "지금 바로 백그라운드로 실행할까요?" (Y/n)   [Q1=Y]
+     n → 종료. 이후 안 물음. rooster run 포그라운드 안내 + SERVICE-SETUP.md 경로
+     Y → register-service
+3. Q2 "지금 바로 백그라운드로 실행할까요?" (Y/n)   [Q1=Y, Linux/Windows만]
      Y → 매니저 start 명령
-4. Q3 "로그온 시 자동 실행할까요? (지금 실행과 무관)" (Y/n)   [Q1=Y]
-     Y → enable-autostart
+     (macOS는 register-service가 곧 실행이라 이 단계 없음)
+4. Q3 "로그인 시 자동 실행할까요?" (Y/n)   [Q1=Y]
+     Y → enable-autostart / n → disable-autostart
+     (macOS register-service가 launchctl enable 상태로 만들므로 n이면 명시적으로 꺼야 함)
 ```
 
 ## 검토한 대안
