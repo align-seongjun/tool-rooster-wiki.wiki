@@ -1,7 +1,9 @@
 # ADR-007: GUI 패널(tool-rooster-panel) 별도 프로젝트 + 기술 스택 결정
 
-- **상태**: Accepted
+- **상태**: Accepted (일부 항목 [ADR-013](013-panel-spawns-bundled-engine)으로 개정)
 - **일자**: 2026-08-14
+
+> **개정 안내**: 아래 "결과"의 *"알림은 순수 열람 수단 — 마감 임박 알림은 계속 엔진(launchd/systemd/작업 스케줄러 상주 프로세스)이 전담"* 항목은 [ADR-013](013-panel-spawns-bundled-engine)에서 개정됐다 — 패널 사용자의 경우 알림은 **패널이 자식 프로세스로 구동·감독하는 번들 엔진**이 담당한다(트레이 프로세스가 상주하므로 "GUI 창이 없어도 안 놓친다"는 원칙 자체는 유지). standalone `rooster` 사용자는 이 ADR 그대로다.
 
 ## 배경
 

@@ -1,7 +1,9 @@
 # ADR-010: 패널이 엔진의 로그인 시 자동 실행 등록을 대신 관리
 
-- **상태**: Accepted
+- **상태**: Superseded by [ADR-013](013-panel-spawns-bundled-engine)
 - **일자**: 2026-08-25
+
+> **폐기 안내**: [ADR-013](013-panel-spawns-bundled-engine)에서 패널이 번들 엔진을 자식 프로세스로 구동·감독하기로 하면서, 엔진 생명주기 = 패널 생명주기가 됐다. "엔진도 로그인 시 자동 실행" 체크박스와 `src/engine_autostart/*` 모듈은 제거되고, 패널 자신의 자동 실행 체크박스([FR-PANEL-021](panel-req-lifecycle)) 하나로 통합된다. 이 ADR이 다루던 "패널이 엔진의 LaunchAgent/unit/Task를 대신 쓰고 지운다"는 메커니즘은 더 이상 쓰이지 않는다. [ADR-012](012-service-scripts-three-axis)가 남긴 후속 작업(`tool-rooster-panel` #81)도 불필요해진다.
 
 ## 배경
 
