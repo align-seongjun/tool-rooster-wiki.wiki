@@ -75,9 +75,9 @@ Rust + egui 기반, 트레이(메뉴바) 상주 + 온디맨드 창으로 엔진 
 
 | 인덱스 | 영역 수 | 프리픽스 |
 |--------|--------|---------|
-| [requirements/panel-requirements-index](panel-requirements-index) | 4개 | `panel-req-` |
-| [architecture/panel-architecture-index](panel-architecture-index) | 4개 | `panel-arch-` |
-| [plan/panel-plan-index](panel-plan-index) | 9개 Phase | `panel-plan-` |
+| [requirements/panel-requirements-index](panel-requirements-index) | 6개 | `panel-req-` |
+| [architecture/panel-architecture-index](panel-architecture-index) | 5개 | `panel-arch-` |
+| [plan/panel-plan-index](panel-plan-index) | 11개 Phase | `panel-plan-` |
 
 읽기 순서: [ADR-007](007-panel-companion-stack) → 요구사항 인덱스 → 아키텍처 인덱스 → 계획 인덱스. `rooster-`와 파일명이 겹치지 않도록 `panel-` 프리픽스로 구분한다(GitHub Wiki가 폴더 경로 없이 파일명만으로 페이지를 식별하기 때문). 세분화 문서가 원본이며, 통합 스냅샷은 그 요약이다 — 세분화 문서 변경 후 통합 스냅샷도 갱신한다(엔진 쪽과 같은 규칙).
 

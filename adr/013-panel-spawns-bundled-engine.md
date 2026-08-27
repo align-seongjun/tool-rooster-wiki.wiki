@@ -67,7 +67,7 @@ Rooster는 두 갈래의 사용자를 가정한다.
 
 ## 결과
 
-- **CLI는 패널이 떠 있을 때만 동작**한다(공유 DB의 그 엔진에 붙으므로). CLI를 상시 쓰는 사용자는 standalone `rooster` 설치를 유지한다. 위키 릴리스 미러가 엔진 zip을 별도 자산으로 싣는 것([carrier repo 미러](../CLAUDE.md), devel0624 케이스)은 그대로 유지된다.
+- **CLI는 패널이 떠 있을 때만 동작**한다(공유 DB의 그 엔진에 붙으므로). CLI를 상시 쓰는 사용자는 standalone `rooster` 설치를 유지한다. 공개 위키 릴리스 미러가 엔진 zip을 별도 자산으로 싣는 것(devel0624 같은 외부 CLI 사용자용)은 그대로 유지된다.
 - **버전 스큐**: attach한 엔진이 번들 엔진보다 구버전일 수 있다(사용자의 오래된 standalone). 패널은 그 엔진을 올릴 권한이 없으므로 UI에 경고만 표시한다("연결된 엔진 vY, 이 패널은 vX 기대").
 - **엔진 레포 변경**: `--parent-pid` 플래그 하나가 `tool-rooster-engine`에 추가된다. [ADR-005](005-lifecycle-os-native)("엔진은 생명주기를 OS 매니저에 위임")·[ADR-012](012-service-scripts-three-axis)의 standalone 3축 스크립트는 그대로 유효하다 — 이 플래그는 "패널이 감독할 때"만 쓰이는 협조 훅이고, standalone 설치·서비스 등록 경로는 아무것도 바뀌지 않는다.
 - **개정되는 결정들**:

@@ -20,7 +20,7 @@
 ## 완료 기준
 
 - 각 항목은 이슈로 미러링(`tool-rooster-panel`, 마일스톤 "Phase 11")
-- `cargo build`/`clippy`/`test` 클린. UI 상호작용 테스트: 편집 폼 제출이 올바른 `UiAction`을 내는지, `port` 변경이 확인 다이얼로그를 거치는지([vitest-dom-testing 대응 — egui는 `egui_kittest` 또는 액션 단위 검증])
+- `cargo build`/`clippy`/`test` 클린. UI 상호작용 테스트: 편집 폼 제출이 올바른 `UiAction`을 내는지, `port` 변경이 확인 다이얼로그를 거치는지(egui는 `egui_kittest` 또는 액션 단위 검증)
 - **골든 패스 (macOS release 빌드)**: 숙제 등록 → 편집으로 마감 변경 → 다음 알림 판정에 반영 확인 → 완료 처리 → 이력에 표시 → 내보내기 파일에 해당 숙제 포함 → 진단 정보 복사 결과에 필수 항목 전부 포함
 - `port` 변경 골든 패스: 설정에서 포트 변경 → 확인 → 패널이 엔진을 새 포트로 재구동하고 정상 연결
 - Windows/Linux 실기 확인은 사용자에게
