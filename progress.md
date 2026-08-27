@@ -14,7 +14,7 @@
 | **rooster-panel** | 계획된 Phase 1~9 전부 완료 + 커스텀 주기 등록 폼 대응(이슈 #68) + 오버레이 작업 표시줄 노출 제거·GL 창/ui.rs 모듈 분리 리팩터링(이슈 #70·#71, PR #72) + 엔진 스크립트 리네임 반영(이슈 #73, PR #74) + Windows 제거 시 설정 삭제되던 버그 수정(이슈 #75, PR #76) + UI 설정(글자 크기/창 크기/테마/오버레이 불투명도·배율, 이슈 #77, PR #78)까지 반영해 v0.2.1 릴리스 완료(2026-08-27, 엔진 v0.2.2 자동 번들) — Mac에 직접 설치해 실사용 확인 완료. 릴리스 워크플로우 rust-cache 추가(이슈 #79, PR #80)는 병합 대기 중. **2026-08-28: 엔진 embedding 재설계 확정([ADR-013](013-panel-spawns-bundled-engine)) — 패널이 번들 엔진을 자식 프로세스로 구동·감독, Phase 10/11 계획 수립, 코드 착수 전** |
 | **discord-bugbot** | 시험 운영 중 — tool-rooster 컨테이너 폴더 안, rooster 제품군은 아님. 이슈 본문 양식화/제목 추출 보강/포럼 상태 반영(3단계) 추가, 실전 왕복 검증 완료 |
 | **마지막 갱신** | 2026-08-28 |
-| **다음 작업** | **엔진 재릴리스**(#67~#69 반영, v0.3.0 후보) — 태그 전에 patch-notes.md 갱신 필수(`serve`→`run` 리네임은 호환성 깨짐이라 눈에 띄게). 재릴리스 전/후로 #69 잔여 실기 확인: Linux `systemctl --user` 왕복(Ubuntu), Windows 전체(릴리스 zip으로), macOS 로그아웃/로그인 1회. 엔진 백로그 #71(notify-test)·#72(/healthz)·#73(status --json)·#74(단일 인스턴스 가드). 패널 rust-cache PR(#80) 병합. wiki 공개 미러 반영 여부 판단. **패널 [Phase 10](panel-plan-phase-10)(엔진 embedding+감독, ADR-013) 착수 — 이슈 미러링 + 엔진 레포 `--parent-pid` 동반 이슈 생성부터.** ~~패널 `engine_autostart` 3축 동기화(#81)~~ — ADR-013으로 불필요 |
+| **다음 작업** | **엔진 재릴리스**(#67~#69 반영, v0.3.0 후보) — 태그 전에 patch-notes.md 갱신 필수(`serve`→`run` 리네임은 호환성 깨짐이라 눈에 띄게). 재릴리스 전/후로 #69 잔여 실기 확인: Linux `systemctl --user` 왕복(Ubuntu), Windows 전체(릴리스 zip으로), macOS 로그아웃/로그인 1회. 엔진 백로그 #71(notify-test)·#72(/healthz)·#73(status --json)·#74(단일 인스턴스 가드). 패널 rust-cache PR(#80) 병합. wiki 공개 미러 반영 여부 판단. **패널 [Phase 10](panel-plan-phase-10)(엔진 embedding+감독, ADR-013) — 이슈 미러링 완료(마일스톤 #9, panel #82~#91, engine #81~#82). 다음: task 1(#82 단일 인스턴스 락)부터 브랜치 생성해 구현 착수.** ~~패널 `engine_autostart` 3축 동기화(#81)~~ — ADR-013으로 not planned 종료 |
 
 ---
 
@@ -44,7 +44,7 @@
 | [x] 2026-08-17 | [x] `36a7653` 2026-08-25 | [x] 2026-08-25 (macOS) | 7 — 오버레이 모드 (즐겨찾기 상시 열람) | [계획](panel-plan-phase-7) | PR #48~#51, 이슈 #44~#47 |
 | [x] 2026-08-25 | [x] `2bda464` 2026-08-25 | [x] 2026-08-25 (macOS) | 8 — 패널에서 엔진 자동 실행 관리 | [계획](panel-plan-phase-8) | PR #54·#55, 이슈 #52~#53 |
 | [x] 2026-08-26 | [x] `79ba871` 2026-08-26 | [x] 2026-08-26 (macOS), 2026-08-26 (Windows) | 9 — 팝업창 탭 UX 재설계 | [계획](panel-plan-phase-9) | PR #67, 이슈 #66 |
-| [x] 2026-08-28 | [ ] | [ ] | 10 — 엔진 embedding + 감독 (ADR-013) | [계획](panel-plan-phase-10) | 이슈 미생성. 엔진 레포 동반 이슈(`--parent-pid`) 필요 |
+| [x] 2026-08-28 | [ ] | [ ] | 10 — 엔진 embedding + 감독 (ADR-013) | [계획](panel-plan-phase-10) | 마일스톤 #9, 이슈 #82~#91 (task 10개). 엔진 레포 동반: `tool-rooster-engine` #81(`--parent-pid`)·#82(`/status` version). panel #81(engine_autostart 3축 동기화)은 not planned 종료 |
 | [x] 2026-08-28 | [ ] | [ ] | 11 — 패널 단독 완결성 (데이터/설정 관리) | [계획](panel-plan-phase-11) | 이슈 미생성. Phase 10 전제 |
 
 - **인지**: `[x] YYYY-MM-DD` — Phase 계획 수립 완료, 세부 작업 항목 정의
