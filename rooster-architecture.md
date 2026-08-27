@@ -4,7 +4,7 @@
 
 ## 전체 구조 (엔진/CLI/GUI 분리)
 
-Rust 스케줄러 엔진을 백그라운드 프로세스로 상주시키고 로컬 API를 제공, CLI와 GUI는 그 API를 호출하는 클라이언트로 분리. 단일 바이너리 + 서브커맨드(`rooster serve`가 엔진 모드) 구조로 `docker`/`dockerd` 패턴은 기각([ADR-001](001-single-binary)). → [상세](rooster-arch-overview)
+Rust 스케줄러 엔진을 상주 프로세스로 띄우고 로컬 API를 제공, CLI와 GUI는 그 API를 호출하는 클라이언트로 분리. 단일 바이너리 + 서브커맨드(`rooster run`이 엔진 상주 모드 — 포그라운드로 돌고 백그라운드화는 OS 서비스 매니저에 위임) 구조로 `docker`/`dockerd` 패턴은 기각([ADR-001](001-single-binary)). → [상세](rooster-arch-overview)
 
 ## 언어/저장소 스택 (Rust, SQLite)
 
