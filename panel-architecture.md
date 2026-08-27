@@ -12,8 +12,12 @@
 
 ## 자동 실행 (자체 등록)
 
-로그인 시 자동 실행 등록을 앱 바이너리 자신이 담당(설정 화면 체크박스가 트리거) — macOS는 LaunchAgent plist, Windows는 레지스트리 `Run` 키, Ubuntu는 XDG 자동시작(best-effort). 엔진의 자동 실행 등록(패널이 대신 관리, ADR-010)과는 완전히 별개 메커니즘이다. → [상세](panel-arch-autostart)
+로그인 시 자동 실행 등록을 앱 바이너리 자신이 담당(설정 화면 체크박스가 트리거) — macOS는 LaunchAgent plist, Windows는 레지스트리 `Run` 키, Ubuntu는 XDG 자동시작(best-effort). **엔진의 자동 실행은 별도 체크박스가 아니다** — 엔진 생명주기 = 패널 생명주기이므로(ADR-013), 패널이 뜨면 엔진이 뜨고 패널이 자동 실행되면 엔진도 따라온다. (ADR-010의 `engine_autostart` 별도 등록 메커니즘은 폐기.) → [상세](panel-arch-autostart)
+
+## 엔진 구동/감독 (번들 엔진 자식 프로세스)
+
+패널 사용자는 `panel.exe`(또는 `RoosterPanel.app`)만 실행하면 된다 — 패널이 번들된 `rooster-engine`을 자식 프로세스로 구동·감독한다(ADR-013). 시작 시 고정 포트 `/status`에 응답이 있으면 attach(사용자의 standalone일 수 있음), 없으면 spawn. spawn한 경우만 감독(backoff 재기동, readiness 폴링, 트레이 종료 시 함께 teardown). 고아 방지 3중 방어(엔진 `--parent-pid` self-exit, 패널 상태파일, Windows Job Object). DB는 standalone 엔진과 `rooster.db` 공유, 엔진 프로세스는 시스템에 동시 하나. standalone `rooster`(CLI) 경로는 불변. → [상세](panel-arch-engine-supervision)
 
 ## 배포 (엔진 번들 설치)
 
-패널 릴리스 자산 하나만 받아도 엔진 설치 스크립트까지 같이 받을 수 있도록 릴리스 패키징 단계에서 엔진 자산을 그대로 가져와 함께 담는다(ADR-008). 설치 자체는 패널이 대신 실행하지 않고 사용자가 직접 스크립트를 실행한다. 릴리스 CI는 Windows 단일 잡(2026-08-17~)이고, 엔진·패널 릴리스 주기는 분리돼 있어(2026-08-26~) 패널에 번들된 엔진이 항상 최신은 아니다. → [상세](panel-arch-bundled-install)
+패널 릴리스 자산 하나만 받아도 엔진이 같이 들어오도록 릴리스 패키징 단계에서 엔진 바이너리를 함께 담는다(ADR-008). **패널 사용자 경로에서는 엔진 설치 스크립트를 쓰지 않는다** — 패널이 번들된 `rooster-engine` 바이너리를 직접 자식 프로세스로 exec한다(ADR-013). 설치 스크립트/서비스 등록은 standalone `rooster`를 따로 받는 CLI 사용자만의 경로로 남는다. 릴리스 CI는 Windows 단일 잡(2026-08-17~)이고, 엔진·패널 릴리스 주기는 분리돼 있어(2026-08-26~) 패널에 번들된 엔진이 항상 최신은 아니다. → [상세](panel-arch-bundled-install)

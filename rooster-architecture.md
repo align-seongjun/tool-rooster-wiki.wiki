@@ -24,7 +24,7 @@ Rust 스케줄러 엔진을 상주 프로세스로 띄우고 로컬 API를 제�
 
 ## 엔진 생명주기
 
-자동시작/크래시 재시작은 OS 네이티브 서비스 매니저(launchd/systemd/Task Scheduler)에 위임([ADR-005](005-lifecycle-os-native)). "죽어있는 엔진"을 놓치지 않도록 `status` 커맨드로 마지막 스케줄 체크 시각을 능동 확인. → [상세](rooster-arch-lifecycle)
+**standalone `rooster`**(CLI 사용자): 자동시작/크래시 재시작은 OS 네이티브 서비스 매니저(launchd/systemd/Task Scheduler)에 위임([ADR-005](005-lifecycle-os-native)). "죽어있는 엔진"을 놓치지 않도록 `status` 커맨드로 마지막 스케줄 체크 시각을 능동 확인. **패널 사용자**: 패널이 번들 엔진을 자식 프로세스로 구동·감독하며, OS 서비스 매니저에는 등록하지 않는다([ADR-013](013-panel-spawns-bundled-engine)) — 엔진에는 협조 훅 `--parent-pid`만 추가. → [상세](rooster-arch-lifecycle)
 
 ## GUI 스파이크
 

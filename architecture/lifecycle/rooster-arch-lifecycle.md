@@ -4,6 +4,12 @@
 
 엔진의 자동시작·크래시 재시작은 OS 네이티브 서비스 매니저에 위임하고, "조용히 죽어있는" 상태를 `status` 커맨드로 능동 탐지한다.
 
+## 생명주기 주체 — 두 경로
+
+이 문서(그리고 [ADR-005](005-lifecycle-os-native)/[ADR-012](012-service-scripts-three-axis))가 다루는 것은 **standalone `rooster`** 경로다 — 사용자가 엔진을 직접 설치하고, 자동시작·재시작을 OS 서비스 매니저(launchd/systemd/작업 스케줄러)에 맡긴다. CLI 사용자·저메모리 사용자의 경로이며, 아래 내용 전부 유효하다.
+
+**패널 사용자** 경로는 다르다 — 패널이 번들 엔진을 자식 프로세스로 spawn하고 직접 감독한다([ADR-013](013-panel-spawns-bundled-engine), [panel-arch-engine-supervision](panel-arch-engine-supervision)). 이 경로에서는 OS 서비스 매니저에 아무것도 등록하지 않으며, 재기동·teardown·고아 처리를 패널이 담당한다. 엔진 바이너리에는 이를 위한 협조 훅으로 `--parent-pid <PID>`(그 PID 소실 시 self-exit) 하나만 추가된다 — 이 플래그가 없으면(standalone) 엔진 동작은 종전과 완전히 동일하다.
+
 ## 결정 사항
 
 - **자동시작 + 크래시 재시작**: 커스텀 워치독을 직접 구현하지 않고 OS 네이티브 서비스 매니저에 위임 — macOS: launchd, Ubuntu: systemd, Windows: Task Scheduler/Windows Service. 각 OS가 이미 검증된 재시작 정책을 제공하므로 자체 구현 대비 신뢰성이 높음.
