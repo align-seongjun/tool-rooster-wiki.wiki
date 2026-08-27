@@ -8,6 +8,7 @@
 
 - **자동시작 + 크래시 재시작**: 커스텀 워치독을 직접 구현하지 않고 OS 네이티브 서비스 매니저에 위임 — macOS: launchd, Ubuntu: systemd, Windows: Task Scheduler/Windows Service. 각 OS가 이미 검증된 재시작 정책을 제공하므로 자체 구현 대비 신뢰성이 높음.
 - **가시성 문제 대응**: 트레이 아이콘은 "떠 있다"는 수동적 신호일 뿐이라 사용자가 놓치기 쉽다. 이 프로그램의 존재 이유가 "마감을 놓치지 않게" 하는 것인 만큼, 엔진이 조용히 죽어있는 상태가 최악의 실패 모드 → 트레이 아이콘 외에 `status` CLI 커맨드로 "마지막 정상 동작 시각"을 능동적으로 확인할 수 있게 함.
+- **정상 종료(graceful shutdown)**: 상주 모드는 SIGINT(Ctrl+C)·SIGTERM을 받으면 HTTP 서버를 `with_graceful_shutdown`으로 세우고 스케줄러 루프도 같이 멈춘 뒤 **exit 0**로 끝낸다. 위임한 재시작 정책(launchd `KeepAlive{SuccessfulExit:false}`, systemd `Restart=on-failure`, 작업 스케줄러 재시작)은 모두 "0이 아닌 종료"에만 재기동하므로, 정상 종료를 exit 0로 맞추면 `systemctl --user stop`·`launchctl bootout`·`Stop-ScheduledTask`는 물론 사용자가 직접 보낸 시그널로도 되살아나지 않는다. 엔진 자체에는 별도 종료 커맨드(`rooster stop` 등)를 두지 않는다 — 포그라운드는 Ctrl+C, 서비스 등록 상태는 매니저의 stop이 곧 종료 경로다 (엔진 이슈 #67).
 
 ## 제약사항
 
