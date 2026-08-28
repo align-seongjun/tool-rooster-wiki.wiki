@@ -4,6 +4,13 @@
 
 사용자 체감 변경사항을 릴리스 시점 기준으로 한눈에 볼 수 있게 요약합니다. 왜/어떻게 바뀌었는지에 대한 서술은 [progress.md](progress) 변경 로그를, 세부 진행률은 각 저장소의 GitHub Issues를 참고하세요. 엔진/패널이 릴리스 주기를 분리해서 진행하므로([progress.md](progress) 2026-08-26 항목 참조) 항목마다 어느 저장소인지 표시합니다. 각 버전 블록 안의 항목은 실제 병합 시각(KST, `MM-DD HH:MM`) 기준 시간순(오래된 순)으로 정렬합니다.
 
+## 2026-08-28 — 엔진 v0.4.2 / 패널 v0.4.2 (릴리스 인프라만)
+
+> 앱 기능 변화 없음. 릴리스 워크플로 정비 결과를 반영한 재릴리스입니다.
+
+- **08-28** [Changed] 릴리스 zip 파일명에 버전 포함 — `rooster-panel-windows-x86_64.zip` → `rooster-panel-windows-x86_64-v0.4.2.zip`, `rooster-windows-x86_64.zip` → `rooster-windows-x86_64-v0.4.2.zip`. `gh release download`로 받아도 파일명만으로 버전을 알 수 있습니다 (panel#109 / engine#90)
+- **08-28** [Changed] CI 빌드 캐시 정비 — `main` push/PR용 CI 워크플로 추가 + `rust-cache` shared-key로 릴리스 빌드가 캐시를 재사용하도록. 사용자 체감 변화는 없고 릴리스 소요 시간만 단축 (panel#107·#108 / engine#88·#89)
+
 ## 2026-08-28 — 패널 v0.4.1 (엔진은 v0.4.0에서 변경 없음)
 
 > devel0624(디스코드) v0.4.0 Windows 실사 피드백 반영. 엔진 변경이 없어 패널만 재릴리스합니다(공개 미러 v0.4.1은 패널 v0.4.1 + 엔진 v0.4.0 zip).
