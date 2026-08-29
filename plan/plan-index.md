@@ -19,3 +19,5 @@
 | 4 | 스케줄링 + 알림 | [rooster-plan-phase-4](rooster-plan-phase-4) |
 | 5 | 엔진 생명주기 (OS 서비스 등록) | [rooster-plan-phase-5](rooster-plan-phase-5) |
 | 6 | GUI v1 (상태 대시보드) | [rooster-plan-phase-6](rooster-plan-phase-6) |
+| 7 | 커스텀 주기(N일 간격) 지원 | [rooster-plan-phase-7](rooster-plan-phase-7) |
+| 8 | 엔진 운영성 강화 (#71~#74) | [rooster-plan-phase-8](rooster-plan-phase-8) |
